@@ -8,11 +8,17 @@ p = 11 — the real-data anchor). These replaced the registration-gated GSS/WVS
 problems (JSS open-data policy, 2026-08); R references for the retired
 problems live in the frozen v3.18.0-v6.0.1 artifacts.
 
-R runs at every grid cell — the problems are new, so there is no frozen R
-reference to carry forward. R p=25 can take ~15 min.
+By default R runs at every grid cell (R p=25 can take ~15 min). R's result does
+not depend on the pystatistics version, so when only the pystatistics side has
+to be regenerated — a new pinned release on the same machine and R install —
+``--r-from`` carries the R records forward from a frozen comparison file
+instead of re-running R. A carried record must describe the identical problem
+(same dataset, p, n and pattern count) or the run aborts; carried records are
+marked ``carried_from`` so the file states which side was regenerated.
 
 Usage:
     DATASETS_ROOT=/path python compare_r_reproduce.py [tag]
+    DATASETS_ROOT=/path python compare_r_reproduce.py [tag] --r-from frozen.json
 """
 
 from __future__ import annotations
@@ -49,6 +55,32 @@ GRID = ([("simg", p) for p in (15, 20, 25)]
         + [("nhanes_cardio", 11)])
 
 
+def _load_frozen_r(path: str) -> dict[tuple[str, int], dict]:
+    """Index the R records of a frozen comparison file by (dataset, p)."""
+    recs = json.loads(Path(path).read_text())["records"]
+    out = {(r["dataset"], int(r["p"])): r for r in recs
+           if r.get("engine") == "r:mvnmle"}
+    if not out:
+        raise SystemExit(f"{path} holds no r:mvnmle records")
+    return out
+
+
+def _carried_r(frozen: dict, source: str, survey: str, p: int, *,
+               n: int, n_patterns: int) -> dict:
+    """Return the frozen R record for this cell, refusing a different problem."""
+    key = (survey, p)
+    if key not in frozen:
+        raise SystemExit(f"{source} has no R record for {survey} p={p}")
+    rec = dict(frozen[key])
+    if int(rec["n"]) != n or int(rec["n_patterns"]) != n_patterns:
+        raise SystemExit(
+            f"frozen R record for {survey} p={p} is a different problem: "
+            f"n={rec['n']} patterns={rec['n_patterns']} vs regenerated "
+            f"n={n} patterns={n_patterns}")
+    rec["carried_from"] = Path(source).name
+    return rec
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("tag", nargs="?", default="compare_r_reproduce")
@@ -56,7 +88,12 @@ def main() -> int:
                     help="override the grid: comma-separated dataset:p1+p2+... "
                          "specs, e.g. 'simw:5+10+15+20+25+50,nhanes_cardio:11' "
                          "(used on Forge for the single-machine reference sweep)")
+    ap.add_argument("--r-from", default=None, metavar="FROZEN_JSON",
+                    help="carry the R records forward from this frozen "
+                         "comparison file instead of running R")
     args = ap.parse_args()
+
+    frozen_r = _load_frozen_r(args.r_from) if args.r_from else None
 
     grid = GRID
     if args.grid:
@@ -79,11 +116,14 @@ def main() -> int:
             missing_frac=prob.overall_missing_frac, reps=3, warmup=1)
         records.append(py)
 
-        # R runs at every cell: the problems are new, no frozen reference exists.
-        r = run_r_mvnmle(
-            X, survey=survey, n_patterns=n_pat,
-            missing_frac=prob.overall_missing_frac, reps=1, warmup=0,
-            timeout_s=1800.0)
+        if frozen_r is None:
+            r = run_r_mvnmle(
+                X, survey=survey, n_patterns=n_pat,
+                missing_frac=prob.overall_missing_frac, reps=1, warmup=0,
+                timeout_s=1800.0)
+        else:
+            r = _carried_r(frozen_r, args.r_from, survey, p,
+                           n=X.shape[0], n_patterns=n_pat)
         records.append(r)
         dll = (abs(py["loglik"] - r["loglik"])
                if py.get("loglik") is not None and r.get("loglik") is not None
@@ -98,7 +138,10 @@ def main() -> int:
                "kind": "cpu-vs-r-head-to-head",
                "pystatistics_version": pystatistics.__version__,
                "note": ("Redistributable problems (simw/simg synthetic profiles + "
-                        "nhanes_cardio extract); R run fresh at every cell."),
+                        "nhanes_cardio extract); "
+                        + ("R run fresh at every cell." if frozen_r is None else
+                           "pystatistics side regenerated; R records carried "
+                           f"forward unchanged from {Path(args.r_from).name}.")),
                "records": records}
     _OUTDIR.mkdir(parents=True, exist_ok=True)
     out = _OUTDIR / f"{args.tag}.json"

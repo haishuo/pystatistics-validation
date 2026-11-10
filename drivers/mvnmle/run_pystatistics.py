@@ -1,7 +1,7 @@
 """Run and time the pystatistics MVN MLE on a curated problem.
 
 One job: fit ``pystatistics.mvnmle.mlest`` on a given matrix with a given backend
-(``'cpu'`` = inverse-Cholesky FP64, ``'gpu'`` = forward-Cholesky FP32) under the
+(``'cpu'`` = forward-Cholesky FP64, ``'gpu'`` = forward-Cholesky FP32) under the
 shared timing protocol, and return a uniform benchmark record in the canonical
 validation-run schema.
 

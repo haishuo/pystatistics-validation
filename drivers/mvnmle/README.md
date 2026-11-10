@@ -9,7 +9,9 @@ shared harness `pystatsval`; the paper is now a downstream consumer (see its
 |---|---|
 | `run_pystatistics.py` | fit + time `pystatistics.mvnmle.mlest` (cpu/gpu) → canonical record |
 | `run_r_mvnmle.py` + `r_mvnmle_timing.R` | fit + time R `mvnmle::mlest` (the reference; p ≤ 50) |
+| `compare_r_reproduce.py` | CPU-vs-R head-to-head; `--r-from` carries frozen R records forward when only the pystatistics side is regenerated |
 | `bench_endtoend.py` | end-to-end GPU fits across surveys × p (Table 1 / CUDA + MPS); optional `backend`/`warmup` args run the same sweep on the FP64 CPU path, which is how a double-precision anchor for the FP32 optima is produced |
+| `bench_endtoend_isolated.py` | runs `bench_endtoend.py` one (dataset, p) cell per process and merges the records — the form used for the frozen end-to-end and FP64-anchor artifacts from v7.0.0 on |
 | `factorial_ablation.py` | trace × gradient per-evaluation factorial (Fig. 2) |
 | `trace_backend_compare.py` | per-pattern trace-term microbenchmark (Fig. 3) |
 | `collinearity_screening.py` | census of columns replaced by the collinearity screen per (survey, p) — curation-only, no `pystatistics` (Setup §) |
