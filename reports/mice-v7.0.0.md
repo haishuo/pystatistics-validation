@@ -11,9 +11,9 @@ gpu-mice paper is regenerated at one release. At v6.0.1 only scaling, the gate
 and the CPU-vs-R fidelity check had canonical generators; the other studies
 were legacy 3.13–3.16 runs of the paper's own drivers.
 
-**Status: two pieces are still outstanding** and are marked PENDING below:
-the Apple-side real-data runs (NHANES, BRFSS), and the Forge BRFSS run at
-n = 50,000 together with the miceforest comparison on BRFSS.
+**Status: one piece is still outstanding** and is marked PENDING below: the
+Apple-side real-data runs (NHANES, BRFSS), which supply the MPS column of the
+real-data table. Everything on Forge is complete.
 
 ## Machines
 
@@ -161,10 +161,10 @@ n=2,000 and ≤ 0.008 at n=50,000 on every backend.
 | NHANES | 10,000 | 3.9× | 45.5× (5.98) | 272 |
 | NHANES | 50,000 | 4.1× | 48.0× (30.1) | 1,446 |
 | BRFSS | 10,000 | 2.6× | 43.5× (10.1) | 441 |
-| BRFSS | 50,000 | PENDING | PENDING | PENDING |
+| BRFSS | 50,000 | 2.5× | 37.9× (59.1) | 2,237 |
 
-Apple column: PENDING. R `mice` completed on every Forge cell run so far and no
-backend raised. GPU-vs-R agreement on Forge: total variation ≤ 0.062 on every
+Apple column: PENDING. R `mice` completed on every Forge cell and no backend
+raised. GPU-vs-R agreement on Forge: total variation ≤ 0.062 on every
 categorical column, Wasserstein ≤ 0.023 on every standardized numeric column;
 every category keeps a non-zero imputed share on both backends (smallest:
 BRFSS education "none/kindergarten", 0.1–0.3%).
@@ -181,14 +181,34 @@ BRFSS education "none/kindergarten", 0.1–0.3%).
 
 Old: 2.5/4.9/12.5/25.1/51.1 s; 20.3/28.9/56.2/99.1/187.2 s; 8.1/5.9/4.5/3.9/3.7×.
 miceforest's LightGBM `gpu` device failed at every size, as before (OpenCL
-error / out of host memory). The BRFSS rows (`vs_miceforest_brfss_cuda_v700.json`)
-are PENDING.
+error / out of host memory). 
+On BRFSS (`vs_miceforest_brfss_cuda_v700.json`; 14 columns, the survey's own
+nonresponse):
+
+| n (BRFSS) | pystatistics CUDA | GPU mem | pystatistics CPU | miceforest |
+|---|---|---|---|---|
+| 100,000 | 23.1 s | 0.63 GB | 281.7 s | failed (CPU and GPU device) |
+| 250,000 | 60.9 s | 1.55 GB | not run (by design above 100k) | failed |
+| 457,670 (all rows) | 114.7 s | 2.81 GB | not run | failed |
+
+**miceforest 6.0.5 does not complete on BRFSS at any size**, on either LightGBM
+device: `ValueError: data must be finite, check for nan or inf values`. A
+diagnostic rerun on a 20,000-row subsample places the error inside miceforest's
+own mean-matching step (`_mean_match_nearest_neighbors` building a SciPy
+`KDTree` over its candidate predictions) while imputing `education`, the
+six-level ordered column whose rarest level holds 0.1% of respondents; the
+input frame is the same finite-or-NaN frame pystatistics imputes. There is
+therefore no miceforest time and no ratio for the real-data row. (At 3.16 the
+replaced CSES study saw the same error on two subsamples but a completed
+miceforest run on the full file, 342 s against 44 s.)
 
 ## Failures
 
 None in pystatistics: no backend raised in any study, on either host. R `mice`
-completed everywhere it has been run so far, including on the NHANES and BRFSS
-problems on Forge. The only recorded failures are miceforest's GPU device.
+completed everywhere it has been run so far, including on every NHANES and BRFSS
+problem on Forge. The recorded failures are all miceforest's: its GPU device on
+the synthetic problems, and both devices on BRFSS at every size (finiteness
+error in its mean matching, above).
 
 ## Wall-clock per study (for the replication bundle)
 
@@ -203,7 +223,8 @@ problems on Forge. The only recorded failures are miceforest's GPU device.
 | ordinal ground truth | 12 min | 12 min |
 | vs miceforest (synthetic) | — | 14 min |
 | NHANES (10k + 50k) | PENDING | 52 min |
-| BRFSS (10k + 50k) | PENDING | PENDING |
+| BRFSS (10k + 50k) | PENDING | 104 min |
+| vs miceforest (BRFSS) | — | 12 min |
 
 ## Reproduce
 
