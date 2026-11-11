@@ -1,0 +1,163 @@
+{
+  "name": "brfss_2024",
+  "title": "BRFSS 2024 annual public-use file",
+  "n_rows": 457670,
+  "n_cols": 14,
+  "columns": [
+    {
+      "name": "age",
+      "kind": "numeric",
+      "source_variable": "_AGE80",
+      "levels": null,
+      "missing_frac": 0.0
+    },
+    {
+      "name": "sex",
+      "kind": "binary",
+      "source_variable": "SEXVAR",
+      "levels": [
+        "male",
+        "female"
+      ],
+      "missing_frac": 0.0
+    },
+    {
+      "name": "race",
+      "kind": "categorical",
+      "source_variable": "_IMPRACE",
+      "levels": [
+        "white NH",
+        "black NH",
+        "Asian NH",
+        "AI/AN NH",
+        "Hispanic",
+        "other NH"
+      ],
+      "missing_frac": 0.0
+    },
+    {
+      "name": "marital",
+      "kind": "categorical",
+      "source_variable": "MARITAL",
+      "levels": [
+        "married",
+        "divorced",
+        "widowed",
+        "separated",
+        "never married",
+        "unmarried couple"
+      ],
+      "missing_frac": 0.009224987436362445
+    },
+    {
+      "name": "education",
+      "kind": "ordered",
+      "source_variable": "EDUCA",
+      "levels": [
+        "none/kindergarten",
+        "grades 1-8",
+        "grades 9-11",
+        "high school/GED",
+        "some college",
+        "college graduate"
+      ],
+      "missing_frac": 0.005163108790176328
+    },
+    {
+      "name": "income_group",
+      "kind": "ordered",
+      "source_variable": "_INCOMG1",
+      "levels": [
+        "<15k",
+        "15-25k",
+        "25-35k",
+        "35-50k",
+        "50-100k",
+        "100-200k",
+        "200k+"
+      ],
+      "missing_frac": 0.19101754539296872
+    },
+    {
+      "name": "general_health",
+      "kind": "ordered",
+      "source_variable": "GENHLTH",
+      "levels": [
+        "excellent",
+        "very good",
+        "good",
+        "fair",
+        "poor"
+      ],
+      "missing_frac": 0.0028623243821967793
+    },
+    {
+      "name": "any_exercise",
+      "kind": "binary",
+      "source_variable": "EXERANY2",
+      "levels": [
+        "no",
+        "yes"
+      ],
+      "missing_frac": 0.0028732492844189043
+    },
+    {
+      "name": "cost_barrier",
+      "kind": "binary",
+      "source_variable": "MEDCOST1",
+      "levels": [
+        "no",
+        "yes"
+      ],
+      "missing_frac": 0.0036554722835230626
+    },
+    {
+      "name": "phys_unhealthy_days",
+      "kind": "numeric",
+      "source_variable": "PHYSHLTH",
+      "levels": null,
+      "missing_frac": 0.02418117857845172
+    },
+    {
+      "name": "ment_unhealthy_days",
+      "kind": "numeric",
+      "source_variable": "MENTHLTH",
+      "levels": null,
+      "missing_frac": 0.01782070050473048
+    },
+    {
+      "name": "children_in_household",
+      "kind": "numeric",
+      "source_variable": "CHILDREN",
+      "levels": null,
+      "missing_frac": 0.020492931588262285
+    },
+    {
+      "name": "bmi",
+      "kind": "numeric",
+      "source_variable": "_BMI5",
+      "levels": null,
+      "missing_frac": 0.09403500338671969
+    },
+    {
+      "name": "height_cm",
+      "kind": "numeric",
+      "source_variable": "HTM4",
+      "levels": null,
+      "missing_frac": 0.05257062949286604
+    }
+  ],
+  "overall_missing_frac": 0.030278366508619748,
+  "csv_sha256": "f16527d06310e3659e196ce731947bda44a3503994cd2210563ef47a6a85ff46",
+  "missingness": "refused / don't know (7, 9, 77, 99) and blank ('not asked or missing': terminated interviews; all items are core items asked of every respondent) are missing; 88 ('none') on the day-count and children items is 0",
+  "license": "U.S. Government work, public domain",
+  "sources": [
+    {
+      "file": "LLCP2024XPT.zip",
+      "member": "LLCP2024.XPT",
+      "url": "https://www.cdc.gov/brfss/annual_data/2024/files/LLCP2024XPT.zip",
+      "sha256": "d33de91a584e866f657d29b1d5b51b5672467286ed22d021e36ee3c7b4d712a4"
+    }
+  ],
+  "built_by": "pystatistics-validation drivers/mice/build_public_surveys.py"
+}

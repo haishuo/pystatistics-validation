@@ -1,0 +1,207 @@
+{
+  "schema": "validation-run/v1",
+  "env": {
+    "pystatistics_version": "7.0.0",
+    "install_source": "pypi",
+    "python": "3.11.14",
+    "numpy": "2.3.5",
+    "os": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "cpu": "x86_64",
+    "device": "cuda",
+    "torch": "2.11.0.dev20251226+cu128",
+    "available_devices": [
+      "cuda",
+      "cpu"
+    ],
+    "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+    "cuda_version": "12.8",
+    "host": "forge",
+    "node": "forge",
+    "omp_num_threads": "unset",
+    "torch_threads": 6,
+    "miceforest": "6.0.5",
+    "lightgbm": "4.6.0"
+  },
+  "config": {
+    "study": "vs_miceforest",
+    "sizes": [
+      50000,
+      100000,
+      250000,
+      500000,
+      1000000
+    ],
+    "survey": null,
+    "curated": null,
+    "survey_sizes": [
+      100000,
+      250000,
+      0
+    ],
+    "m": 5,
+    "maxit": 5,
+    "cpu_max": 100000,
+    "rate": 0.2,
+    "seed": 20260617,
+    "dgp": "make_mixed(seed) + impose_mcar(seed+1)"
+  },
+  "records": [
+    {
+      "dataset": "synthetic",
+      "label": "synthetic",
+      "n": 50000,
+      "p": 7,
+      "m": 5,
+      "maxit": 5,
+      "seed": 20260617,
+      "pystat_gpu": {
+        "elapsed_s": 2.5645989559125155,
+        "peak_mem_bytes": 140349952,
+        "backend_name": "gpu_fp32"
+      },
+      "pystat_cpu": {
+        "elapsed_s": 7.770771716022864,
+        "peak_mem_bytes": 95354880,
+        "backend_name": "cpu"
+      },
+      "miceforest_cpu": {
+        "elapsed_s": 20.12864434882067,
+        "device": "cpu",
+        "failed": null
+      },
+      "miceforest_gpu": {
+        "elapsed_s": null,
+        "device": "gpu",
+        "failed": "LightGBMError: Unknown OpenCL Error (-9999)"
+      },
+      "miceforest_best_s": 20.12864434882067,
+      "pystat_gpu_over_mf_best": 0.12741041629377162,
+      "mf_best_over_pystat_gpu": 7.848651853505358
+    },
+    {
+      "dataset": "synthetic",
+      "label": "synthetic",
+      "n": 100000,
+      "p": 7,
+      "m": 5,
+      "maxit": 5,
+      "seed": 20260617,
+      "pystat_gpu": {
+        "elapsed_s": 4.943586251931265,
+        "peak_mem_bytes": 261192704,
+        "backend_name": "gpu_fp32"
+      },
+      "pystat_cpu": {
+        "elapsed_s": 16.092032141052186,
+        "peak_mem_bytes": 0,
+        "backend_name": "cpu"
+      },
+      "miceforest_cpu": {
+        "elapsed_s": 28.435936511028558,
+        "device": "cpu",
+        "failed": null
+      },
+      "miceforest_gpu": {
+        "elapsed_s": null,
+        "device": "gpu",
+        "failed": "LightGBMError: Unknown OpenCL Error (-9999)"
+      },
+      "miceforest_best_s": 28.435936511028558,
+      "pystat_gpu_over_mf_best": 0.17384995391356112,
+      "mf_best_over_pystat_gpu": 5.752086655698534
+    },
+    {
+      "dataset": "synthetic",
+      "label": "synthetic",
+      "n": 250000,
+      "p": 7,
+      "m": 5,
+      "maxit": 5,
+      "seed": 20260617,
+      "pystat_gpu": {
+        "elapsed_s": 12.68044310878031,
+        "peak_mem_bytes": 626844672,
+        "backend_name": "gpu_fp32"
+      },
+      "pystat_cpu": {
+        "elapsed_s": null,
+        "skipped": "impractical at scale"
+      },
+      "miceforest_cpu": {
+        "elapsed_s": 55.20733611518517,
+        "device": "cpu",
+        "failed": null
+      },
+      "miceforest_gpu": {
+        "elapsed_s": null,
+        "device": "gpu",
+        "failed": "LightGBMError: Out of Host Memory"
+      },
+      "miceforest_best_s": 55.20733611518517,
+      "pystat_gpu_over_mf_best": 0.2296876466258705,
+      "mf_best_over_pystat_gpu": 4.353738717297505
+    },
+    {
+      "dataset": "synthetic",
+      "label": "synthetic",
+      "n": 500000,
+      "p": 7,
+      "m": 5,
+      "maxit": 5,
+      "seed": 20260617,
+      "pystat_gpu": {
+        "elapsed_s": 25.3928538269829,
+        "peak_mem_bytes": 1239958528,
+        "backend_name": "gpu_fp32"
+      },
+      "pystat_cpu": {
+        "elapsed_s": null,
+        "skipped": "impractical at scale"
+      },
+      "miceforest_cpu": {
+        "elapsed_s": 96.74200512818061,
+        "device": "cpu",
+        "failed": null
+      },
+      "miceforest_gpu": {
+        "elapsed_s": null,
+        "device": "gpu",
+        "failed": "LightGBMError: Out of Host Memory"
+      },
+      "miceforest_best_s": 96.74200512818061,
+      "pystat_gpu_over_mf_best": 0.26248012735872117,
+      "mf_best_over_pystat_gpu": 3.8098122325022334
+    },
+    {
+      "dataset": "synthetic",
+      "label": "synthetic",
+      "n": 1000000,
+      "p": 7,
+      "m": 5,
+      "maxit": 5,
+      "seed": 20260617,
+      "pystat_gpu": {
+        "elapsed_s": 51.54547954490408,
+        "peak_mem_bytes": 2451757056,
+        "backend_name": "gpu_fp32"
+      },
+      "pystat_cpu": {
+        "elapsed_s": null,
+        "skipped": "impractical at scale"
+      },
+      "miceforest_cpu": {
+        "elapsed_s": 180.2030683949124,
+        "device": "cpu",
+        "failed": null
+      },
+      "miceforest_gpu": {
+        "elapsed_s": null,
+        "device": "gpu",
+        "failed": "LightGBMError: Memory Object Allocation Failure"
+      },
+      "miceforest_best_s": 180.2030683949124,
+      "pystat_gpu_over_mf_best": 0.286041075793132,
+      "mf_best_over_pystat_gpu": 3.496001394999685
+    }
+  ]
+}

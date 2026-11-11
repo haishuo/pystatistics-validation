@@ -11,17 +11,25 @@ result format). The gpu-mice paper is a downstream consumer of what these produc
 | `run_r_mice.py` + `_r/mice_run.R` | fit + time R `mice` (the reference); returns timing record + per-column imputed values for fidelity |
 | `generate_scaling.py` | end-to-end: synthetic MCAR sweep × backend → a serialized run file |
 | (shared) `../_shared/dgp.py` | seeded data-generating processes (known-truth linear + mixed-type) and MCAR/MAR missingness |
+| `mice_gate.py` | fp32 truth gate, Rubin coverage by backend, perfect-separation case, default invocation |
+| `compare_r_reproduce.py` | CPU-vs-R distributional fidelity on a mixed pmm/logreg/polr problem |
+| `generate_r_fidelity.py` | numeric head-to-head with R `mice`: wall-clock + speedups per backend, CPU-vs-R fidelity |
+| `generate_validity.py` + `analysis.py` | Monte-Carlo Rubin coverage/bias by analysis arm (MICE, oracle, listwise, mean imputation) |
+| `generate_ordinal_truth.py` | ordinal imputation scored against a known proportional-odds DGP with a sparse, quasi-separated category (pystatistics backends and R) |
+| `generate_categorical.py` + `survey_mixed.py` | mixed-type scaling and per-backend R fidelity, on synthetic data or a survey file from the store (`surveys/<name>.h5`) |
+| `generate_vs_miceforest.py` + `run_miceforest.py` | scale comparison against the LightGBM-based imputer miceforest |
+| `study_common.py` | shared plumbing for the `generate_*` studies: timed fit that returns the solution, R call that records a failure as data, env-stamped `validation-run/v1` writer |
 
 ## Requirements (PyPI only — never a local pystatistics checkout)
 
 ```bash
-pip install "pystatistics==3.16.3"          # the HEADLINE version, from PyPI
+pip install "pystatistics==7.0.0"           # the version under validation, from PyPI
 pip install -e ../../../pystatistics/validation   # pystatsval harness
 # R: install.packages("mice")  (reference pinned at mice 3.19.0)
 ```
 
-The headline mice report pins **3.16.3**. `generate_scaling.py` stamps the run with
-whatever version is imported and refuses a non-PyPI install (`--allow-editable` for
+Every generator stamps the run with whatever version is imported (read from the
+module, never from install metadata) and refuses a non-PyPI install (`--allow-editable` for
 smoke tests only). CPU + MPS run on a Mac; **CUDA requires Forge** (Dev `OPERATIONS.md`).
 On macOS set `KMP_DUPLICATE_LIB_OK=TRUE`.
 
@@ -38,10 +46,39 @@ shells out to R mice 3.19.0 and returns imputed values + elapsed — both emit v
 `validation-run/v1` records. Regenerating the canonical **3.16.3** artifacts (and the
 GPU rows) needs a PyPI 3.16.3 env / Forge; the driver is ready for it.
 
-## Studies still on the bootstrap bridge
+## Every study has a native generator (since v7.0.0)
 
-`generate_scaling.py` covers the scaling study. The other studies (r-fidelity,
-validity/coverage, categorical, vs-miceforest) currently reach the canonical schema
-via `drivers/_bootstrap/convert_mice.py`; porting each to a native `generate_*.py`
-on these primitives is follow-on work (the fidelity/coverage reductions live in the
-vendored paper drivers `gpu-mice-paper/replication/vendor/code/bench_*.py`).
+The r-fidelity, validity, ordinal ground-truth, categorical/survey and
+vs-miceforest studies used to exist only as the gpu-mice paper's legacy
+`bench_*.py` drivers (written against the pre-4.0 `mice(m=, maxit=, use_fp64=)`
+API) and reached the canonical schema through `drivers/_bootstrap/convert_mice.py`.
+They are now native `generate_*.py` scripts on the 4.0+ API. The designs (sizes,
+`m`, `maxit`, seeds, repeats, warm-up) are the paper's, unchanged; what changed
+is the envelope (`validation-run/v1`, env block from `pystatsval.device`, PyPI
+guard) and that a raising backend or a failing R worker is written into the
+record instead of aborting the sweep.
+
+The v7.0.0 regeneration (`artifacts/mice/v7.0.0/runs/`, `reports/mice-v7.0.0.md`):
+
+```bash
+H=<host label>; O=../../artifacts/mice/v7.0.0/runs   # or a scratch dir
+python generate_scaling.py     --out $O/scaling_<mps|cuda>_v700.json --n 2000,5000,20000 \
+    --backends cpu,gpu[,gpu_fp64] --m 20 --maxit 10 --repeats 3 --seed 20260617 --host $H
+python mice_gate.py            mice_gate_v700[_cuda]
+python compare_r_reproduce.py  mice_compare_r_v700
+python generate_r_fidelity.py  --out $O/r_fidelity_<mps|cuda>_v700.json --backends cpu,gpu --host $H
+python generate_categorical.py --out $O/categorical_<mps|cuda>_v700.json --backends cpu,gpu --host $H
+python generate_categorical.py --out $O/categorical_survey_<cses|gss>_<mps|cuda>_v700.json \
+    --survey <cses|gss> --sizes 10000,50000 --backends cpu,gpu --host $H
+python generate_validity.py    --out $O/validity_v700.json --replications 500 \
+    --arms cpu,complete,listwise,mean --host $H
+python generate_ordinal_truth.py --out $O/ordinal_truth_<mps|cuda>_v700.json --reps 200 \
+    --backends cpu,gpu --host $H
+python generate_vs_miceforest.py --out $O/vs_miceforest_cuda_v700.json --survey cses --host $H
+```
+
+`Rscript` on `PATH` must provide `mice` 3.19.0 and `jsonlite`; the survey runs
+need `DATASETS_ROOT` (the `surveys/` namespace is registration-gated microdata
+and is not redistributable); the miceforest run needs `miceforest` + `lightgbm`.
+Run one command at a time on an idle machine: these are wall-clock measurements.
+Unit tests for the reductions: `pytest tests/test_mice_studies.py`.

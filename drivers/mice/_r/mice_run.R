@@ -56,6 +56,7 @@ for (col in incomplete_cols) {
 
 result <- list(
   mice_version = as.character(packageVersion("mice")),
+  r_version    = R.version.string,
   method       = method,
   m            = m,
   maxit        = maxit,

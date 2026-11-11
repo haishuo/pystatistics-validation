@@ -1,0 +1,169 @@
+{
+  "study": "mice_gate",
+  "kind": "r12-r10-r15-fp32-separation-default",
+  "pystatistics_version": "7.0.0",
+  "device": "mps",
+  "torch_version": "2.14.1",
+  "host": "Traveler",
+  "records": [
+    {
+      "study": "numeric_gate",
+      "method": "norm",
+      "backend": "cpu",
+      "backend_name": "cpu",
+      "max_abs_bias_vs_truth": 0.04181640540777287,
+      "covers_truth": true,
+      "estimate": [
+        0.475390257286978,
+        0.998151108606841,
+        -0.8912255387077274,
+        0.7844195766770099,
+        -0.6818164054077729,
+        0.5379363178262228
+      ],
+      "se": [
+        0.02279537480487477,
+        0.03430946420895885,
+        0.02997428821463803,
+        0.03605978302489309,
+        0.03543062013924449,
+        0.036022198031229656
+      ],
+      "fmi_max": 0.6897274629519459,
+      "max_abs_est_diff_vs_cpu": 0.0,
+      "max_rel_se_diff_vs_cpu": 0.0
+    },
+    {
+      "study": "numeric_gate",
+      "method": "norm",
+      "backend": "gpu",
+      "backend_name": "gpu_fp32",
+      "max_abs_bias_vs_truth": 0.04630312142829529,
+      "covers_truth": true,
+      "estimate": [
+        0.48014340614612394,
+        1.007531328987321,
+        -0.9013802565475989,
+        0.7916755766736314,
+        -0.6863031214282953,
+        0.5489990293037095
+      ],
+      "se": [
+        0.02604135706743706,
+        0.029230270960032247,
+        0.03479826915654719,
+        0.03646402718965746,
+        0.03321499777962401,
+        0.03218367090963117
+      ],
+      "fmi_max": 0.6157326171610541,
+      "max_abs_est_diff_vs_cpu": 0.01106271147748672,
+      "max_rel_se_diff_vs_cpu": 0.1609372975720356
+    },
+    {
+      "study": "numeric_gate",
+      "method": "pmm",
+      "backend": "cpu",
+      "backend_name": "cpu",
+      "max_abs_bias_vs_truth": 0.039196949346441246,
+      "covers_truth": true,
+      "estimate": [
+        0.4814104056615565,
+        0.9997318905679035,
+        -0.889684512836564,
+        0.7815804862438842,
+        -0.6791969493464413,
+        0.5378599352240357
+      ],
+      "se": [
+        0.027794780777546456,
+        0.03365084724418671,
+        0.038048564161187674,
+        0.03362481217764483,
+        0.035415291057978394,
+        0.031160087916617108
+      ],
+      "fmi_max": 0.6407283803371729,
+      "max_abs_est_diff_vs_cpu": 0.0,
+      "max_rel_se_diff_vs_cpu": 0.0
+    },
+    {
+      "study": "numeric_gate",
+      "method": "pmm",
+      "backend": "gpu",
+      "backend_name": "gpu_fp32",
+      "max_abs_bias_vs_truth": 0.04081170048675509,
+      "covers_truth": true,
+      "estimate": [
+        0.4791619423803447,
+        1.0037993030697565,
+        -0.8897882369440112,
+        0.7803567350534137,
+        -0.6808117004867551,
+        0.542327214279048
+      ],
+      "se": [
+        0.024433055855072765,
+        0.028451562438686583,
+        0.03458863924703375,
+        0.03418055954996026,
+        0.032063823294768125,
+        0.03207424901613837
+      ],
+      "fmi_max": 0.6083771739723335,
+      "max_abs_est_diff_vs_cpu": 0.004467279055012208,
+      "max_rel_se_diff_vs_cpu": 0.15450680239257036
+    },
+    {
+      "study": "coverage",
+      "backend": "cpu",
+      "reps": 40,
+      "coverage_rate": 0.955,
+      "mean_se": 0.04592895848114002,
+      "n_coef_checked": 200
+    },
+    {
+      "study": "coverage",
+      "backend": "gpu",
+      "reps": 40,
+      "coverage_rate": 0.945,
+      "mean_se": 0.04510071387713896,
+      "n_coef_checked": 200
+    },
+    {
+      "study": "separation",
+      "backend": "cpu",
+      "backend_name": "cpu",
+      "n_imputed": 1920,
+      "imputed_frac_class1": 0.4890625,
+      "unique_imputed_values": [
+        0.0,
+        1.0
+      ],
+      "silently_collapsed": false,
+      "warnings": ""
+    },
+    {
+      "study": "separation",
+      "backend": "gpu",
+      "backend_name": "gpu_fp32",
+      "n_imputed": 1920,
+      "imputed_frac_class1": 0.4875,
+      "unique_imputed_values": [
+        0.0,
+        1.0
+      ],
+      "silently_collapsed": false,
+      "warnings": ""
+    },
+    {
+      "study": "default",
+      "n_imputations": 5,
+      "max_iter": 5,
+      "backend_name": "cpu",
+      "n_completed": 5,
+      "warnings": "",
+      "outcome": "ok"
+    }
+  ]
+}

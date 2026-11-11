@@ -9,6 +9,7 @@ imputed values (for the fidelity comparison, which lives in the study generator)
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import tempfile
 from pathlib import Path
@@ -20,6 +21,13 @@ from numpy.typing import NDArray
 from pystatsval.record import make_record
 
 _R_WORKER = Path(__file__).resolve().parent / "_r" / "mice_run.R"
+
+# R ``mice`` is a serial reference: it is timed with a single BLAS/OpenMP thread
+# whatever BLAS the local R happens to link (a conda R links a multithreaded
+# OpenBLAS; a CRAN or distribution R the single-threaded reference BLAS). Set
+# only for the R subprocess, never for the Python process under test.
+_R_SERIAL_ENV = {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1",
+                 "MKL_NUM_THREADS": "1", "VECLIB_MAXIMUM_THREADS": "1"}
 
 
 def _column_names(p: int) -> list[str]:
@@ -63,7 +71,7 @@ def run_r_mice_record(incomplete: NDArray[np.floating], *,
     proc = subprocess.run(
         [rscript, str(_R_WORKER), str(csv_in), str(json_out),
          str(m), str(maxit), method, str(seed), ordered_arg, factor_arg],
-        capture_output=True, text=True)
+        capture_output=True, text=True, env={**os.environ, **_R_SERIAL_ENV})
     if proc.returncode != 0:
         raise RuntimeError(
             f"R mice worker failed (exit {proc.returncode}):\n{proc.stderr[-2000:]}")
@@ -76,5 +84,7 @@ def run_r_mice_record(incomplete: NDArray[np.floating], *,
         wall={"median_s": elapsed, "min_s": elapsed, "max_s": elapsed,
               "times_s": [elapsed]},
         extra={"m_imputations": int(m), "maxit": int(maxit), "method": method,
-               "r_version": raw.get("mice_version")})
+               "r_version": raw.get("mice_version"),
+               "r_lang_version": raw.get("r_version"),
+               "r_blas_threads": 1})
     return record, per_col
