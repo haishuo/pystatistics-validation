@@ -1,9 +1,10 @@
 # drivers/mice — canonical mice evidence generators
 
 Native generators for the `mice` subsystem, built on the shared harness `pystatsval`.
-They emit the canonical `validation-run/v1` schema directly (superseding the
+They emit the canonical `validation-run/v1` schema directly (superseding the one-shot
 `drivers/_bootstrap/convert_mice.py` bridge, which only flattened the paper's legacy
-result format). The gpu-mice paper is a downstream consumer of what these produce.
+result format into `artifacts/mice/v3.16.3/`; it was removed once every study had a
+native generator and is in git history). The gpu-mice paper is a downstream consumer of what these produce.
 
 | script | job |
 |---|---|
@@ -51,7 +52,7 @@ GPU rows) needs a PyPI 3.16.3 env / Forge; the driver is ready for it.
 The r-fidelity, validity, ordinal ground-truth, categorical/survey and
 vs-miceforest studies used to exist only as the gpu-mice paper's legacy
 `bench_*.py` drivers (written against the pre-4.0 `mice(m=, maxit=, use_fp64=)`
-API) and reached the canonical schema through `drivers/_bootstrap/convert_mice.py`.
+API) and reached the canonical schema through that bridge.
 They are now native `generate_*.py` scripts on the 4.0+ API. The designs (sizes,
 `m`, `maxit`, seeds, repeats, warm-up) are the paper's, unchanged; what changed
 is the envelope (`validation-run/v1`, env block from `pystatsval.device`, PyPI
