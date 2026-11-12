@@ -11,9 +11,7 @@ gpu-mice paper is regenerated at one release. At v6.0.1 only scaling, the gate
 and the CPU-vs-R fidelity check had canonical generators; the other studies
 were legacy 3.13–3.16 runs of the paper's own drivers.
 
-**Status: one piece is still outstanding** and is marked PENDING below: the
-Apple-side real-data runs (NHANES, BRFSS), which supply the MPS column of the
-real-data table. Everything on Forge is complete.
+**Status: complete.** Every study has been run at 7.0.0 on both hosts.
 
 ## Machines
 
@@ -156,18 +154,22 @@ n=2,000 and ≤ 0.008 at n=50,000 on every backend.
 
 ### Real data (m=20, maxit=10) — `categorical_survey_{nhanes,brfss}_{cuda,mps}_v700.json`
 
-| dataset | n | x86 CPU/R | CUDA/R (s) | R (s) |
-|---|---|---|---|---|
-| NHANES | 10,000 | 3.9× | 45.5× (5.98) | 272 |
-| NHANES | 50,000 | 4.1× | 48.0× (30.1) | 1,446 |
-| BRFSS | 10,000 | 2.6× | 43.5× (10.1) | 441 |
-| BRFSS | 50,000 | 2.5× | 37.9× (59.1) | 2,237 |
+| dataset | n | x86 CPU/R | CUDA/R (s) | R, x86 (s) | Apple CPU/R | MPS/R (s) | R, Apple (s) |
+|---|---|---|---|---|---|---|---|
+| NHANES | 10,000 | 3.9× | 45.5× (5.98) | 272 | 3.0× | 46.2× (5.01) | 232 |
+| NHANES | 50,000 | 4.1× | 48.0× (30.1) | 1,446 | 2.5× | 45.6× (26.1) | 1,190 |
+| BRFSS | 10,000 | 2.6× | 43.5× (10.1) | 441 | 1.7× | 17.5× (21.0) | 367 |
+| BRFSS | 50,000 | 2.5× | 37.9× (59.1) | 2,237 | 1.4× | 17.8× (102.5) | 1,825 |
 
-Apple column: PENDING. R `mice` completed on every Forge cell and no backend
-raised. GPU-vs-R agreement on Forge: total variation ≤ 0.062 on every
-categorical column, Wasserstein ≤ 0.023 on every standardized numeric column;
-every category keeps a non-zero imputed share on both backends (smallest:
-BRFSS education "none/kindergarten", 0.1–0.3%).
+Each ratio is against R on the same host. R `mice` completed on every cell on
+both hosts and no backend raised or warned. On NHANES the MPS backend is
+slightly faster than CUDA in wall-clock; on BRFSS it is about half as fast
+(21.0 vs 10.1 s, 102.5 vs 59.1 s). Agreement with R: on Forge, total variation
+≤ 0.062 on every categorical column and Wasserstein ≤ 0.026 on every
+standardized numeric column (CPU and CUDA); on the Apple host, total variation
+≤ 0.073 and Wasserstein ≤ 0.037 (CPU and MPS). Every category keeps a non-zero
+imputed share on every backend (smallest: BRFSS education "none/kindergarten",
+0.1–0.3%). The MPS canary was clean before and after the Apple runs.
 
 ### vs miceforest (m=5, 5 iterations) — `vs_miceforest_cuda_v700.json`
 
@@ -205,8 +207,7 @@ miceforest run on the full file, 342 s against 44 s.)
 ## Failures
 
 None in pystatistics: no backend raised in any study, on either host. R `mice`
-completed everywhere it has been run so far, including on every NHANES and BRFSS
-problem on Forge. The recorded failures are all miceforest's: its GPU device on
+completed everywhere, including on every NHANES and BRFSS problem on both hosts. The recorded failures are all miceforest's: its GPU device on
 the synthetic problems, and both devices on BRFSS at every size (finiteness
 error in its mean matching, above).
 
@@ -222,8 +223,8 @@ error in its mean matching, above).
 | validity (500 reps, CPU only) | 3.8 min | — |
 | ordinal ground truth | 12 min | 12 min |
 | vs miceforest (synthetic) | — | 14 min |
-| NHANES (10k + 50k) | PENDING | 52 min |
-| BRFSS (10k + 50k) | PENDING | 104 min |
+| NHANES (10k + 50k) | 54 min | 52 min |
+| BRFSS (10k + 50k) | 122 min | 104 min |
 | vs miceforest (BRFSS) | — | 12 min |
 
 ## Reproduce
