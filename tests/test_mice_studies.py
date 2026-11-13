@@ -332,3 +332,56 @@ def test_subsample_rows_is_seeded_sorted_and_capped():
     np.testing.assert_array_equal(a, b)
     assert np.all(np.diff(a[:, 0]) > 0)
     assert sc.subsample_rows(X, 500, 3) is X
+
+
+# ---- vs MIDASpy -----------------------------------------------------------
+
+def test_midas_frame_labels_categoricals_and_keeps_missing():
+    import run_midas_leg as ml
+    X = np.array([[0.5, 1.0, 2.0, 0.0], [np.nan, 0.0, np.nan, 1.0],
+                  [1.5, np.nan, 0.0, np.nan]])
+    frame, cats, bins = ml.to_frame(X, ["numeric", "binary", "ordered", "categorical"])
+    assert cats == ["ord2", "cat3"] and bins == ["bin1"]
+    assert list(frame["ord2"][[0, 2]]) == ["L2", "L0"] and frame["ord2"].isna()[1]
+    assert frame["cat3"].isna().tolist() == [False, False, True]
+    assert np.isnan(frame["num0"][1]) and frame["bin1"].isna()[2]
+
+
+def test_midas_marginal_gaps_zero_when_matching_and_one_when_disjoint():
+    import pandas as pd
+    import run_midas_leg as ml
+    frame = pd.DataFrame({"bin0": [1.0, 0.0, np.nan, np.nan],
+                          "cat1": ["La", "Lb", np.nan, np.nan]})
+    onehot = ["cat1_La", "cat1_Lb"]
+    same = pd.DataFrame({"bin0": [1.0, 0.0, 0.9, 0.1],
+                         "cat1_La": [1, 0, 0.8, 0.2], "cat1_Lb": [0, 1, 0.2, 0.8]})
+    gaps = ml.marginal_gaps(frame, same, ["cat1"], ["bin0"], [onehot])
+    assert gaps == {"bin0": 0.0, "cat1": 0.0}
+    skew = same.assign(bin0=[1.0, 0.0, 0.9, 0.9], cat1_La=[1, 0, 0.9, 0.9],
+                       cat1_Lb=[0, 1, 0.1, 0.1])
+    gaps = ml.marginal_gaps(frame, skew, ["cat1"], ["bin0"], [onehot])
+    assert gaps["bin0"] == pytest.approx(0.5) and gaps["cat1"] == pytest.approx(0.5)
+
+
+def test_midas_summarize_picks_fastest_completed_leg():
+    import generate_vs_midas as vm
+    rec = {"label": "x",
+           "midas_gpu_b16": {"elapsed_s": None, "skipped": "s"},
+           "midas_gpu_b8192": {"elapsed_s": 4.0, "max_marginal_tv": 0.3},
+           "midas_cpu_b16": {"elapsed_s": None, "failed": "boom"},
+           "midas_cpu_b8192": {"elapsed_s": 6.0, "max_marginal_tv": 0.1}}
+    assert vm.summarize(rec) == {"midas_best_leg": "midas_gpu_b8192", "midas_best_s": 4.0,
+                                 "midas_best_max_marginal_tv": 0.3}
+    assert vm.summarize({"midas_gpu_b16": {"elapsed_s": None, "failed": "x"}})[
+        "midas_best_s"] is None
+
+
+def test_midas_spawn_leg_records_a_failing_worker(tmp_path):
+    import generate_vs_midas as vm
+    data = tmp_path / "X.npy"
+    np.save(data, np.zeros((2, 1)))
+    # The harness interpreter has no MIDASpy, so the worker must fail and the
+    # failure must come back as data.
+    leg = vm.spawn_leg(sys.executable, str(data), ["numeric"], device="cpu",
+                       batch=16, epochs=1, m=1, lib_path="")
+    assert leg["elapsed_s"] is None and "failed" in leg

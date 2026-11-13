@@ -204,6 +204,35 @@ therefore no miceforest time and no ratio for the real-data row. (At 3.16 the
 replaced CSES study saw the same error on two subsamples but a completed
 miceforest run on the full file, 342 s against 44 s.)
 
+### vs MIDASpy (m=5, 20 epochs, [256,256]) — `vs_midas_cuda_v700.json`
+
+MIDASpy 1.2.3 (TensorFlow 2.15.1, its own environment) on the same cells as the
+miceforest study. Only MIDASpy is timed here; the pystatistics column repeats
+the CUDA times above.
+
+| dataset | n | MIDASpy best (s) | GPU b16 | CPU b16 | CPU b8192 | pystatistics CUDA (s) | worst marginal TV (best leg) |
+|---|---|---|---|---|---|---|---|
+| synthetic | 50,000 | 3.1 | 87.4 | 29.8 | 3.3 | 2.6 | 0.13 |
+| synthetic | 100,000 | 3.5 | 168.1 | 61.4 | 6.3 | 4.9 | 0.28 |
+| synthetic | 250,000 | 7.3 | skipped | skipped | 15.3 | 12.7 | 0.37 |
+| synthetic | 500,000 | 12.8 | skipped | skipped | 31.3 | 25.4 | 0.36 |
+| synthetic | 1,000,000 | 25.4 | skipped | skipped | 63.1 | 51.5 | 0.37 |
+| BRFSS | 100,000 | 6.9 | 280.4 | 75.0 | 9.7 | 23.1 | 0.21 |
+| BRFSS | 250,000 | 16.0 | skipped | skipped | 24.6 | 60.9 | 0.18 |
+| BRFSS | 457,670 | 28.6 | skipped | skipped | 45.1 | 114.7 | 0.28 |
+
+The best leg is the GPU with a training batch of 8192 in every row. MIDASpy is
+faster than pystatistics CUDA at every size except 50,000 synthetic rows:
+1.4–2.0× on synthetic data from 100,000 rows, 3.3–4.0× on BRFSS. At the
+package's default batch of 16 its GPU leg is its slowest configuration and
+loses to its own CPU. No leg failed; no output was non-finite. Default-batch
+legs are skipped above 100,000 rows by design.
+
+For reference, the paper's previous run of this study (August 2026, the
+paper's legacy driver, CSES in place of BRFSS): MIDASpy best 3.3 / 4.4 / 6.8 /
+14.0 / 25.8 s on the synthetic sizes, and 4.5 / 10.0 / 13.7 s against
+pystatistics 4.6 / 12.3 / 19.8 s on CSES at 100k / 250k / 395k.
+
 ## Failures
 
 None in pystatistics: no backend raised in any study, on either host. R `mice`
@@ -226,6 +255,7 @@ error in its mean matching, above).
 | NHANES (10k + 50k) | 54 min | 52 min |
 | BRFSS (10k + 50k) | 122 min | 104 min |
 | vs miceforest (BRFSS) | — | 12 min |
+| vs MIDASpy (synthetic + BRFSS) | — | 18 min |
 
 ## Reproduce
 
