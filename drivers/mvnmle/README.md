@@ -14,6 +14,7 @@ shared harness `pystatsval`; the paper is now a downstream consumer (see its
 | `bench_endtoend_isolated.py` | runs `bench_endtoend.py` one (dataset, p) cell per process and merges the records — the form used for the frozen end-to-end and FP64-anchor artifacts from v7.0.0 on |
 | `factorial_ablation.py` | trace × gradient per-evaluation factorial (Fig. 2) |
 | `trace_backend_compare.py` | per-pattern trace-term microbenchmark (Fig. 3) |
+| `raw_scale_default_fit.py` | default CPU fit of `nhanes_cardio` on its raw (unstandardized) columns — the only driver that exercises badly scaled input; run once per pinned version (from v8.0.0 on) |
 | `collinearity_screening.py` | census of columns replaced by the collinearity screen per (survey, p) — curation-only, no `pystatistics` (Setup §) |
 | (shared) `../_shared/survey_io.py`, `curate.py` | survey `.h5` → curated MVN problem |
 
