@@ -1,0 +1,89 @@
+{
+  "schema": "validation-run/v1",
+  "env": {
+    "pystatistics_version": "8.2.0",
+    "install_source": "pypi",
+    "python": "3.13.18",
+    "numpy": "2.5.2",
+    "os": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "cpu": "arm",
+    "device": "mps",
+    "torch": "2.14.1",
+    "available_devices": [
+      "mps",
+      "cpu"
+    ],
+    "host": "traveler-m5pro",
+    "node": "Traveler",
+    "omp_num_threads": "unset",
+    "torch_threads": 6
+  },
+  "config": {
+    "study": "ordinal_truth",
+    "reps": 200,
+    "reps_used": 200,
+    "n": 2000,
+    "m": 10,
+    "maxit": 10,
+    "backends": [
+      "cpu",
+      "gpu"
+    ],
+    "pi_true": 0.0513955,
+    "K": 5,
+    "seed": 20260617,
+    "replication_seed": "seed + i",
+    "r_mice_version": "3.19.0",
+    "r_version": "R version 4.6.2 (2026-10-29)"
+  },
+  "records": [
+    {
+      "method": "pystat_cpu",
+      "n_runs": 200,
+      "n_failed": 0,
+      "failures": [],
+      "tv_to_truth": 0.03312816547446228,
+      "sparse_coverage": 0.935,
+      "sparse_bias": 1.3500000000006562e-05,
+      "bias_by_cat": [
+        -0.0016432390966653746,
+        -0.00033934941076465164,
+        -0.0004276237375836138,
+        -6.250960771965352e-05,
+        0.0024727218527332943
+      ]
+    },
+    {
+      "method": "pystat_gpu",
+      "n_runs": 200,
+      "n_failed": 0,
+      "failures": [],
+      "tv_to_truth": 0.0331244761541424,
+      "sparse_coverage": 0.91,
+      "sparse_bias": -0.0001202500000000023,
+      "bias_by_cat": [
+        -0.001083779676464422,
+        -5.009411712835712e-05,
+        -0.0004805245628816,
+        -0.0005374496899354866,
+        0.0021518480464098686
+      ]
+    },
+    {
+      "method": "r",
+      "n_runs": 200,
+      "n_failed": 0,
+      "failures": [],
+      "tv_to_truth": 0.033076777401227185,
+      "sparse_coverage": 0.905,
+      "sparse_bias": 0.0003457500000000058,
+      "bias_by_cat": [
+        -0.002266599361102579,
+        -0.0008252868718217194,
+        -0.0004144881447668695,
+        0.00021713412671516428,
+        0.003289240250976005
+      ]
+    }
+  ]
+}

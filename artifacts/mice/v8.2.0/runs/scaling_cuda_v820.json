@@ -1,0 +1,259 @@
+{
+  "schema": "validation-run/v1",
+  "env": {
+    "pystatistics_version": "8.2.0",
+    "install_source": "pypi",
+    "python": "3.11.14",
+    "numpy": "2.3.5",
+    "os": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+    "cpu": "x86_64",
+    "device": "cuda",
+    "torch": "2.11.0.dev20251226+cu128",
+    "available_devices": [
+      "cuda",
+      "cpu"
+    ],
+    "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+    "cuda_version": "12.8",
+    "host": "forge"
+  },
+  "config": {
+    "study": "scaling",
+    "slice": "vary_n",
+    "n": [
+      2000,
+      5000,
+      20000
+    ],
+    "p": 20,
+    "rate": 0.2,
+    "m": 20,
+    "maxit": 10,
+    "method": "pmm",
+    "seed": 20260617,
+    "backends": [
+      "cpu",
+      "gpu",
+      "gpu_fp64"
+    ],
+    "dgp": "make_complete+impose_mcar (synthetic, seeded)"
+  },
+  "records": [
+    {
+      "engine": "pystatistics:cpu",
+      "dataset": "n2000",
+      "n": 2000,
+      "p": 21,
+      "backend_name": "mice_cpu",
+      "precision": "fp64",
+      "parameterization": null,
+      "loglik": null,
+      "n_iter": null,
+      "converged": null,
+      "wall_median_s": 1.6037428099953104,
+      "wall_min_s": 1.5926135370100383,
+      "wall_max_s": 1.6058705780014861,
+      "wall_times_s": [
+        1.5926135370100383,
+        1.6037428099953104,
+        1.6058705780014861
+      ],
+      "m_imputations": 20,
+      "maxit": 10,
+      "method": "pmm",
+      "peak_mem_mb": 10.5
+    },
+    {
+      "engine": "pystatistics:gpu",
+      "dataset": "n2000",
+      "n": 2000,
+      "p": 21,
+      "backend_name": "mice_gpu",
+      "precision": "fp32",
+      "parameterization": null,
+      "loglik": null,
+      "n_iter": null,
+      "converged": null,
+      "wall_median_s": 0.21203060299740173,
+      "wall_min_s": 0.2102213970210869,
+      "wall_max_s": 0.21305983600905165,
+      "wall_times_s": [
+        0.21305983600905165,
+        0.21203060299740173,
+        0.2102213970210869
+      ],
+      "m_imputations": 20,
+      "maxit": 10,
+      "method": "pmm",
+      "peak_mem_mb": 26.1
+    },
+    {
+      "engine": "pystatistics:gpu_fp64",
+      "dataset": "n2000",
+      "n": 2000,
+      "p": 21,
+      "backend_name": "mice_gpu_fp64",
+      "precision": "fp64",
+      "parameterization": null,
+      "loglik": null,
+      "n_iter": null,
+      "converged": null,
+      "wall_median_s": 0.2184380480030086,
+      "wall_min_s": 0.21654916199622676,
+      "wall_max_s": 0.2187474350212142,
+      "wall_times_s": [
+        0.21654916199622676,
+        0.2187474350212142,
+        0.2184380480030086
+      ],
+      "m_imputations": 20,
+      "maxit": 10,
+      "method": "pmm",
+      "peak_mem_mb": 42.2
+    },
+    {
+      "engine": "pystatistics:cpu",
+      "dataset": "n5000",
+      "n": 5000,
+      "p": 21,
+      "backend_name": "mice_cpu",
+      "precision": "fp64",
+      "parameterization": null,
+      "loglik": null,
+      "n_iter": null,
+      "converged": null,
+      "wall_median_s": 3.4449649740126915,
+      "wall_min_s": 3.4436966170032974,
+      "wall_max_s": 3.4466665950021707,
+      "wall_times_s": [
+        3.4436966170032974,
+        3.4449649740126915,
+        3.4466665950021707
+      ],
+      "m_imputations": 20,
+      "maxit": 10,
+      "method": "pmm",
+      "peak_mem_mb": 16.8
+    },
+    {
+      "engine": "pystatistics:gpu",
+      "dataset": "n5000",
+      "n": 5000,
+      "p": 21,
+      "backend_name": "mice_gpu",
+      "precision": "fp32",
+      "parameterization": null,
+      "loglik": null,
+      "n_iter": null,
+      "converged": null,
+      "wall_median_s": 0.2168157320120372,
+      "wall_min_s": 0.2095887040195521,
+      "wall_max_s": 0.2172941779717803,
+      "wall_times_s": [
+        0.2168157320120372,
+        0.2172941779717803,
+        0.2095887040195521
+      ],
+      "m_imputations": 20,
+      "maxit": 10,
+      "method": "pmm",
+      "peak_mem_mb": 50.3
+    },
+    {
+      "engine": "pystatistics:gpu_fp64",
+      "dataset": "n5000",
+      "n": 5000,
+      "p": 21,
+      "backend_name": "mice_gpu_fp64",
+      "precision": "fp64",
+      "parameterization": null,
+      "loglik": null,
+      "n_iter": null,
+      "converged": null,
+      "wall_median_s": 0.3665807439829223,
+      "wall_min_s": 0.3611916020163335,
+      "wall_max_s": 0.3668274020019453,
+      "wall_times_s": [
+        0.3611916020163335,
+        0.3668274020019453,
+        0.3665807439829223
+      ],
+      "m_imputations": 20,
+      "maxit": 10,
+      "method": "pmm",
+      "peak_mem_mb": 89.7
+    },
+    {
+      "engine": "pystatistics:cpu",
+      "dataset": "n20000",
+      "n": 20000,
+      "p": 21,
+      "backend_name": "mice_cpu",
+      "precision": "fp64",
+      "parameterization": null,
+      "loglik": null,
+      "n_iter": null,
+      "converged": null,
+      "wall_median_s": 13.365622006997,
+      "wall_min_s": 13.349563242984004,
+      "wall_max_s": 13.59471981599927,
+      "wall_times_s": [
+        13.349563242984004,
+        13.59471981599927,
+        13.365622006997
+      ],
+      "m_imputations": 20,
+      "maxit": 10,
+      "method": "pmm",
+      "peak_mem_mb": 68.8
+    },
+    {
+      "engine": "pystatistics:gpu",
+      "dataset": "n20000",
+      "n": 20000,
+      "p": 21,
+      "backend_name": "mice_gpu",
+      "precision": "fp32",
+      "parameterization": null,
+      "loglik": null,
+      "n_iter": null,
+      "converged": null,
+      "wall_median_s": 0.3709486309962813,
+      "wall_min_s": 0.37030809599673375,
+      "wall_max_s": 0.3716119960008655,
+      "wall_times_s": [
+        0.37030809599673375,
+        0.3709486309962813,
+        0.3716119960008655
+      ],
+      "m_imputations": 20,
+      "maxit": 10,
+      "method": "pmm",
+      "peak_mem_mb": 175.3
+    },
+    {
+      "engine": "pystatistics:gpu_fp64",
+      "dataset": "n20000",
+      "n": 20000,
+      "p": 21,
+      "backend_name": "mice_gpu_fp64",
+      "precision": "fp64",
+      "parameterization": null,
+      "loglik": null,
+      "n_iter": null,
+      "converged": null,
+      "wall_median_s": 1.2105843670142349,
+      "wall_min_s": 1.207670743984636,
+      "wall_max_s": 1.211760177015094,
+      "wall_times_s": [
+        1.207670743984636,
+        1.211760177015094,
+        1.2105843670142349
+      ],
+      "m_imputations": 20,
+      "maxit": 10,
+      "method": "pmm",
+      "peak_mem_mb": 328.1
+    }
+  ]
+}

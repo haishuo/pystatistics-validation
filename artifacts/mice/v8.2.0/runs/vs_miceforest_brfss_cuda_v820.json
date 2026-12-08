@@ -1,0 +1,139 @@
+{
+  "schema": "validation-run/v1",
+  "env": {
+    "pystatistics_version": "8.2.0",
+    "install_source": "pypi",
+    "python": "3.11.14",
+    "numpy": "2.3.5",
+    "os": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+    "cpu": "x86_64",
+    "device": "cuda",
+    "torch": "2.11.0.dev20251226+cu128",
+    "available_devices": [
+      "cuda",
+      "cpu"
+    ],
+    "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+    "cuda_version": "12.8",
+    "host": "forge",
+    "node": "forge",
+    "omp_num_threads": "unset",
+    "torch_threads": 6,
+    "miceforest": "6.0.5",
+    "lightgbm": "4.6.0"
+  },
+  "config": {
+    "study": "vs_miceforest",
+    "sizes": [],
+    "survey": null,
+    "curated": "brfss_2024.csv.gz",
+    "survey_sizes": [
+      100000,
+      250000,
+      0
+    ],
+    "m": 5,
+    "maxit": 5,
+    "cpu_max": 100000,
+    "rate": 0.2,
+    "seed": 20260617,
+    "dgp": "make_mixed(seed) + impose_mcar(seed+1)",
+    "extract_csv_sha256": "f16527d06310e3659e196ce731947bda44a3503994cd2210563ef47a6a85ff46"
+  },
+  "records": [
+    {
+      "dataset": "brfss_2024",
+      "label": "survey:brfss_2024",
+      "n": 100000,
+      "p": 14,
+      "m": 5,
+      "maxit": 5,
+      "seed": 20260617,
+      "pystat_gpu": {
+        "elapsed_s": 23.190508852014318,
+        "peak_mem_bytes": 630326784,
+        "backend_name": "gpu_fp32"
+      },
+      "pystat_cpu": {
+        "elapsed_s": 265.6715529060166,
+        "peak_mem_bytes": 1531109376,
+        "backend_name": "cpu"
+      },
+      "miceforest_cpu": {
+        "elapsed_s": null,
+        "device": "cpu",
+        "failed": "ValueError: data must be finite, check for nan or inf values"
+      },
+      "miceforest_gpu": {
+        "elapsed_s": null,
+        "device": "gpu",
+        "failed": "ValueError: data must be finite, check for nan or inf values"
+      },
+      "miceforest_best_s": null,
+      "pystat_gpu_over_mf_best": null,
+      "mf_best_over_pystat_gpu": null
+    },
+    {
+      "dataset": "brfss_2024",
+      "label": "survey:brfss_2024",
+      "n": 250000,
+      "p": 14,
+      "m": 5,
+      "maxit": 5,
+      "seed": 20260617,
+      "pystat_gpu": {
+        "elapsed_s": 61.0001300110016,
+        "peak_mem_bytes": 1546897408,
+        "backend_name": "gpu_fp32"
+      },
+      "pystat_cpu": {
+        "elapsed_s": null,
+        "skipped": "impractical at scale"
+      },
+      "miceforest_cpu": {
+        "elapsed_s": null,
+        "device": "cpu",
+        "failed": "ValueError: data must be finite, check for nan or inf values"
+      },
+      "miceforest_gpu": {
+        "elapsed_s": null,
+        "device": "gpu",
+        "failed": "ValueError: data must be finite, check for nan or inf values"
+      },
+      "miceforest_best_s": null,
+      "pystat_gpu_over_mf_best": null,
+      "mf_best_over_pystat_gpu": null
+    },
+    {
+      "dataset": "brfss_2024",
+      "label": "survey:brfss_2024",
+      "n": 457670,
+      "p": 14,
+      "m": 5,
+      "maxit": 5,
+      "seed": 20260617,
+      "pystat_gpu": {
+        "elapsed_s": 114.91634356899885,
+        "peak_mem_bytes": 2807114752,
+        "backend_name": "gpu_fp32"
+      },
+      "pystat_cpu": {
+        "elapsed_s": null,
+        "skipped": "impractical at scale"
+      },
+      "miceforest_cpu": {
+        "elapsed_s": null,
+        "device": "cpu",
+        "failed": "ValueError: data must be finite, check for nan or inf values"
+      },
+      "miceforest_gpu": {
+        "elapsed_s": null,
+        "device": "gpu",
+        "failed": "ValueError: data must be finite, check for nan or inf values"
+      },
+      "miceforest_best_s": null,
+      "pystat_gpu_over_mf_best": null,
+      "mf_best_over_pystat_gpu": null
+    }
+  ]
+}

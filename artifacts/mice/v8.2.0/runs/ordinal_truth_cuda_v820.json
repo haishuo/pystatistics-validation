@@ -1,0 +1,91 @@
+{
+  "schema": "validation-run/v1",
+  "env": {
+    "pystatistics_version": "8.2.0",
+    "install_source": "pypi",
+    "python": "3.11.14",
+    "numpy": "2.3.5",
+    "os": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+    "cpu": "x86_64",
+    "device": "cuda",
+    "torch": "2.11.0.dev20251226+cu128",
+    "available_devices": [
+      "cuda",
+      "cpu"
+    ],
+    "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+    "cuda_version": "12.8",
+    "host": "forge",
+    "node": "forge",
+    "omp_num_threads": "unset",
+    "torch_threads": 6
+  },
+  "config": {
+    "study": "ordinal_truth",
+    "reps": 200,
+    "reps_used": 200,
+    "n": 2000,
+    "m": 10,
+    "maxit": 10,
+    "backends": [
+      "cpu",
+      "gpu"
+    ],
+    "pi_true": 0.0513955,
+    "K": 5,
+    "seed": 20260617,
+    "replication_seed": "seed + i",
+    "r_mice_version": "3.19.0",
+    "r_version": "R version 4.3.3 (2024-02-29)"
+  },
+  "records": [
+    {
+      "method": "pystat_cpu",
+      "n_runs": 200,
+      "n_failed": 0,
+      "failures": [],
+      "tv_to_truth": 0.03356549346496533,
+      "sparse_coverage": 0.94,
+      "sparse_bias": -7.249999999993373e-06,
+      "bias_by_cat": [
+        -0.0013541759374345068,
+        -9.707748325313015e-06,
+        -0.0009510219586480381,
+        -0.00011279899353610275,
+        0.0024277046379439595
+      ]
+    },
+    {
+      "method": "pystat_gpu",
+      "n_runs": 200,
+      "n_failed": 0,
+      "failures": [],
+      "tv_to_truth": 0.03408495382722824,
+      "sparse_coverage": 0.93,
+      "sparse_bias": 0.00017125000000000473,
+      "bias_by_cat": [
+        -0.0017304579222977023,
+        -0.000291172868170899,
+        -0.0001667584897954251,
+        -0.000670800349148653,
+        0.002859189629412684
+      ]
+    },
+    {
+      "method": "r",
+      "n_runs": 200,
+      "n_failed": 0,
+      "failures": [],
+      "tv_to_truth": 0.033076777401227185,
+      "sparse_coverage": 0.905,
+      "sparse_bias": 0.0003457500000000058,
+      "bias_by_cat": [
+        -0.002266599361102579,
+        -0.0008252868718217194,
+        -0.0004144881447668695,
+        0.00021713412671516428,
+        0.003289240250976005
+      ]
+    }
+  ]
+}
