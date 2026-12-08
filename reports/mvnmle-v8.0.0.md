@@ -52,6 +52,9 @@ separate PyPI env (`pystatistics==3.5.1`, same torch).
   badly-scaled-input path that 8.0.0 changed. This driver fits `nhanes_cardio`
   in raw units (column SDs 1.1 to 104) with library defaults, at 7.0.0 and at
   8.0.0, each from PyPI.
+- **Standard-error evidence** (new in 8.0.0): `se_lavaan_v800.json`,
+  `se_autodiff_v800.json` and `se_coverage_v800.json`. See "Inference
+  (standard errors)" below.
 
 ## What changed from 7.0.0, and why
 
@@ -136,6 +139,123 @@ What that did to this evidence set:
   - So standardization, not the larger limit, is what makes the default fit
     converge quickly; the larger limit alone would also have converged, after
     241 iterations.
+
+## Inference (standard errors)
+
+New in 8.0.0. `MVNSolution.vcov` is the inverse of the analytic observed
+information of the observed-data likelihood, computed in float64 on the CPU.
+Three new artifacts cover it, all Apple CPU, PyPI 8.0.0, R 4.6.2 + lavaan
+0.7.4:
+
+- `se_lavaan_v800.json` (`se_lavaan_compare.py` + `se_lavaan.R`):
+  agreement with lavaan.
+- `se_autodiff_v800.json` (`se_autodiff_check.py`): check against an exact
+  autodiff Hessian.
+- `se_coverage_v800.json` (`se_coverage.py`): interval coverage.
+
+All three fit the same datasets (`se_datasets.py`):
+
+- `apple` and `missvals`, as bundled with pystatistics.
+- `mar_scaled`: simulated, n=300, p=4, column SDs 0.09 to 981, MAR on two
+  columns driven by the fully observed one.
+- `nhanes_cardio`: in raw units, n=5,569, p=11.
+
+The driver sends each matrix to R, so both engines fit identical bytes.
+
+### Agreement with lavaan
+
+The lavaan reference is a saturated model (all intercepts, variances and
+covariances free) fitted with `missing="ml"`, `estimator="ML"`,
+`information="observed"`, `observed.information="h1"` (analytic) and
+`fixed.x=FALSE`. Correlation SEs come from `standardizedSolution()`.
+
+Maximum relative difference, pystatistics vs lavaan, each at its own optimum:
+
+| dataset | means est / SE | variances est / SE | covariances est / SE | correlations est / SE | info. cond. |
+|---|---|---|---|---|---|
+| apple (n=18, p=2) | 5e-7 / 1.3e-6 | 2.7e-6 / 4.9e-6 | 1.9e-6 / 3.4e-6 | 2e-7 / 1.5e-6 | 4e3 |
+| missvals (n=13, p=5) | 1.2e-6 / 5.9e-6 | 1.2e-5 / 2.2e-5 | 4.5e-5 / 2.1e-5 | 3.9e-5 / 1.6e-5 | 1e10 |
+| mar_scaled (n=300, p=4) | 2.2e-6 / 4.9e-6 | 1.5e-5 / 3.0e-5 | 6.9e-5 / 1.9e-5 | 7.0e-5 / 1.4e-5 | 2e16 (units) |
+| nhanes_cardio (n=5,569, p=11) | 1.3e-5 / 1.0e-5 | 2.8e-5 / **4.9e-5** | 4.3e-3* / 4.2e-5 | 4.3e-3* / 3.8e-5 | 9e8 |
+
+\* A near-zero covariance (0.17 against an SE of 1.04). In SE units the
+largest estimate difference anywhere is 0.004 SE (NHANES). SDs, derived from
+the variance SEs with the same delta method, agree to 3.5e-5.
+
+**The SE differences come from optimizer tolerance, not the SE formulas.** I
+evaluated pystatistics' analytic information at lavaan's estimates, so both
+engines were judged at one point. The SEs then agree to:
+
+- ≤ 5e-12 relative on apple, mar_scaled and NHANES;
+- 6e-9 on missvals, the nearly singular case.
+
+The remaining gap, up to 4.9e-5 (NHANES variances), is the two optimizers
+stopping at slightly different points. That is a little above the ≤ 2e-5
+expected in the brief. On NHANES, lavaan's point is the marginally higher one:
+3.5e-5 higher on a log-likelihood of about −1.4e5, after 969 lavaan
+iterations against pystatistics' 26.
+
+**Condition numbers.** "info. cond." is the condition number of the observed
+information in the data's own units. mar_scaled's 2e16 comes from its
+10⁸-wide spread of parameter scales, not from near-singularity, and it does
+not degrade agreement.
+
+### Exact-Hessian check (torch autodiff)
+
+`se_autodiff_check.py` writes the observed-data log-likelihood independently
+in torch, then takes its Hessian by reverse-mode autodiff in float64. Two
+comparisons:
+
+- **At pystatistics' estimate:** the analytic information matches the
+  autodiff Hessian to ≤ 6e-12 of the largest entry, and the SEs to ≤ 9e-9
+  (missvals). Elsewhere both are ≤ 4e-12.
+- **At lavaan's estimate** (shared by both lavaan options, which differ only
+  in their SEs), SE agreement with autodiff:
+
+| dataset | pystatistics (analytic) | lavaan `h1` | lavaan `hessian` (numerical) |
+|---|---|---|---|
+| apple | 8e-16 | 4e-15 | 1.1e-8 |
+| missvals (cond 1e10) | 6.6e-9 | 8.6e-9 | **0.31** (`cov[x4,x3]`) |
+| mar_scaled | 2e-15 | 5e-15 | 5e-10 |
+| nhanes_cardio | 2e-11 | 2e-11 | 6.7e-6 |
+
+lavaan's `observed.information="hessian"` differentiates the gradient
+numerically. On the nearly singular missvals fit it is off by up to 31%, so
+it must not be used as a reference. Its `h1` option is exact.
+
+### Coverage of nominal 95% intervals under MAR
+
+**Design:**
+
+- Cells: p ∈ {3, 5} × n ∈ {100, 500}.
+- Column scales: (1, 0.1, 1000) for p=3; (1, 0.1, 10, 1000, 1) for p=5.
+- Correlations 0.6^|i−j|.
+- Column 0 is fully observed and drives MAR missingness in every other column:
+  logistic, slope 1.5, realized marginal rates 0.20 / 0.30 / 0.40.
+- 5,000 replications per cell from fixed `SeedSequence` children (seed
+  20261208).
+- Every replication converged and is used.
+- Monte Carlo SE per parameter: 0.0031.
+
+Coverage, min-max across the parameters of each type (mean in parentheses):
+
+| cell | means (Wald) | SDs (log-scale Wald) | variances (Wald) | covariances (Wald) | correlations (Fisher z) |
+|---|---|---|---|---|---|
+| p=3, n=100 | 0.944-0.950 (0.946) | 0.941-0.948 (0.944) | **0.920-0.932** (0.928) | 0.933-0.943 (0.937) | 0.943-0.946 (0.945) |
+| p=3, n=500 | 0.947-0.949 (0.948) | 0.946-0.955 (0.949) | 0.943-0.950 (0.946) | 0.945-0.947 (0.946) | 0.946-0.948 (0.947) |
+| p=5, n=100 | 0.944-0.948 (0.946) | 0.941-0.945 (0.944) | **0.921-0.933** (0.929) | 0.932-0.953 (0.944) | 0.940-0.947 (0.944) |
+| p=5, n=500 | 0.944-0.950 (0.948) | 0.943-0.952 (0.947) | 0.941-0.948 (0.945) | 0.944-0.954 (0.949) | 0.945-0.953 (0.949) |
+
+How to read it:
+
+- **Means, SDs and correlations** are within about 2 Monte Carlo SEs of 0.95
+  in every cell, from n=100 up. Column scale makes no difference.
+- **Variances (and covariances) at n=100** use symmetric Wald intervals on a
+  skewed sampling distribution, and undercover by 2-3 points. This is the
+  usual small-sample behaviour, not a defect in the SEs. It is gone at n=500.
+  The log-scale SD interval on the same quantity already covers at n=100.
+- If the paper reports variance intervals for small samples, it should say
+  so, or point readers to `sd_conf_int`.
 
 ## Numbers that move enough to change a claim
 

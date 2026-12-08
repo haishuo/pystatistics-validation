@@ -15,6 +15,10 @@ shared harness `pystatsval`; the paper is now a downstream consumer (see its
 | `factorial_ablation.py` | trace × gradient per-evaluation factorial (Fig. 2) |
 | `trace_backend_compare.py` | per-pattern trace-term microbenchmark (Fig. 3) |
 | `raw_scale_default_fit.py` | default CPU fit of `nhanes_cardio` on its raw (unstandardized) columns — the only driver that exercises badly scaled input; run once per pinned version (from v8.0.0 on) |
+| `se_lavaan_compare.py` + `se_lavaan.R` (via `lavaan_bridge.py`) | standard errors vs R lavaan (saturated model, FIML, `observed.information="h1"`) per parameter type, plus SEs re-evaluated at lavaan's point |
+| `se_autodiff_check.py` | analytic observed information vs an exact torch-autodiff Hessian (fp64); also scores lavaan's `h1` and numerical `hessian` options |
+| `se_coverage.py` | Monte Carlo coverage of the nominal 95% intervals (means, SDs, variances, covariances, correlations) under MAR, p ∈ {3,5} × n ∈ {100,500} |
+| (shared) `se_datasets.py` | the four SE problems: `apple`, `missvals`, simulated `mar_scaled`, raw `nhanes_cardio` |
 | `collinearity_screening.py` | census of columns replaced by the collinearity screen per (survey, p) — curation-only, no `pystatistics` (Setup §) |
 | (shared) `../_shared/survey_io.py`, `curate.py` | survey `.h5` → curated MVN problem |
 
