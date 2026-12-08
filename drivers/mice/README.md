@@ -20,6 +20,7 @@ native generator and is in git history). The gpu-mice paper is a downstream cons
 | `generate_categorical.py` + `survey_mixed.py` | mixed-type scaling and per-backend R fidelity, on synthetic data or a survey file from the store (`surveys/<name>.h5`) |
 | `generate_vs_miceforest.py` + `run_miceforest.py` | scale comparison against the LightGBM-based imputer miceforest |
 | `generate_vs_midas.py` + `run_midas_leg.py` | due-diligence comparison against the deep-learning multiple imputer MIDASpy on the same cells as the miceforest study; the worker runs under MIDASpy's own environment (`--midas-python`) |
+| `generate_scale_heterogeneity.py` + `_r/scale_heterogeneity.R` | categorical imputation (logreg/polyreg/polr) with predictors on very different scales, scored against R `mice` and a known DGP: Rubin coverage/bias of a pooled logistic regression and imputation accuracy; R's logged events are recorded (since 8.2.0) |
 | `study_common.py` | shared plumbing for the `generate_*` studies: timed fit that returns the solution, R call that records a failure as data, env-stamped `validation-run/v1` writer |
 
 ## Requirements (PyPI only — never a local pystatistics checkout)
