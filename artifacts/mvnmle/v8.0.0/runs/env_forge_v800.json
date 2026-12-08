@@ -1,0 +1,20 @@
+{
+  "pystatistics_version": "8.0.0",
+  "install_source": "pypi",
+  "python": "3.11.14",
+  "numpy": "2.3.5",
+  "os": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+  "cpu": "x86_64",
+  "device": "cuda",
+  "torch": "2.11.0.dev20251226+cu128",
+  "available_devices": [
+    "cuda",
+    "cpu"
+  ],
+  "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+  "cuda_version": "12.8",
+  "host": "forge",
+  "scipy": "1.16.3",
+  "machine": "AMD Ryzen 5 7600X + NVIDIA RTX 5070 Ti",
+  "env": "throwaway clone of gpumice + pip install pystatistics==8.0.0"
+}

@@ -1,0 +1,26 @@
+{
+  "pystatistics_version": "8.0.0",
+  "install_source": "pypi",
+  "python": "3.13.18",
+  "numpy": "2.5.2",
+  "os": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "cpu": "arm",
+  "device": "mps",
+  "torch": "2.14.1",
+  "available_devices": [
+    "mps",
+    "cpu"
+  ],
+  "host": "traveler",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2",
+  "semopy": "2.3.11",
+  "machine": "Apple M5 Pro (48 GB)",
+  "macos": "26.6.2",
+  "nhanes_cardio_h5_sha256": "70b35262a596e2adba72e5fe55e806bb2751fc6a25c27e52d14408f472a59c35",
+  "mps_matmul_canary": {
+    "before": "clean 2.17e-4",
+    "after": "clean 2.17e-4"
+  },
+  "batching_env": "separate env: pystatistics==3.5.1 (PyPI), same torch/numpy/scipy"
+}
