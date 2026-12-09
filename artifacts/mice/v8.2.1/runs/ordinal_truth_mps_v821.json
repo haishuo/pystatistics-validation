@@ -1,0 +1,89 @@
+{
+  "schema": "validation-run/v1",
+  "env": {
+    "pystatistics_version": "8.2.1",
+    "install_source": "pypi",
+    "python": "3.13.18",
+    "numpy": "2.5.2",
+    "os": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "cpu": "arm",
+    "device": "mps",
+    "torch": "2.14.1",
+    "available_devices": [
+      "mps",
+      "cpu"
+    ],
+    "host": "powerhouse",
+    "node": "Powerhouse.fios-router.home",
+    "omp_num_threads": "unset",
+    "torch_threads": 8
+  },
+  "config": {
+    "study": "ordinal_truth",
+    "reps": 200,
+    "reps_used": 200,
+    "n": 2000,
+    "m": 10,
+    "maxit": 10,
+    "backends": [
+      "cpu",
+      "gpu"
+    ],
+    "pi_true": 0.0513955,
+    "K": 5,
+    "seed": 20260617,
+    "replication_seed": "seed + i",
+    "r_mice_version": "3.19.0",
+    "r_version": "R version 4.4.3 (2025-02-28)"
+  },
+  "records": [
+    {
+      "method": "pystat_cpu",
+      "n_runs": 200,
+      "n_failed": 0,
+      "failures": [],
+      "tv_to_truth": 0.03312816547446228,
+      "sparse_coverage": 0.935,
+      "sparse_bias": 1.3500000000006562e-05,
+      "bias_by_cat": [
+        -0.0016432390966653746,
+        -0.00033934941076465164,
+        -0.0004276237375836138,
+        -6.250960771965352e-05,
+        0.0024727218527332943
+      ]
+    },
+    {
+      "method": "pystat_gpu",
+      "n_runs": 200,
+      "n_failed": 0,
+      "failures": [],
+      "tv_to_truth": 0.03319958461771003,
+      "sparse_coverage": 0.91,
+      "sparse_bias": -0.00013374999999999498,
+      "bias_by_cat": [
+        -0.001060175499052566,
+        2.3101937968535156e-06,
+        -0.0005274873604297231,
+        -0.0005350609010405179,
+        0.0021204135667259555
+      ]
+    },
+    {
+      "method": "r",
+      "n_runs": 200,
+      "n_failed": 0,
+      "failures": [],
+      "tv_to_truth": 0.033076777401227185,
+      "sparse_coverage": 0.905,
+      "sparse_bias": 0.0003457500000000058,
+      "bias_by_cat": [
+        -0.002266599361102579,
+        -0.0008252868718217194,
+        -0.0004144881447668695,
+        0.00021713412671516428,
+        0.003289240250976005
+      ]
+    }
+  ]
+}

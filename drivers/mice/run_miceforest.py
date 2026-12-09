@@ -17,6 +17,7 @@ wide data), so we time whichever device is requested and report it honestly.
 
 from __future__ import annotations
 
+import multiprocessing as mp
 import time
 import warnings
 from dataclasses import dataclass
@@ -54,13 +55,23 @@ def run_miceforest(
     iterations: int,
     device: str,
     seed: int,
+    isolate: bool = False,
 ) -> MiceforestRun:
     """Time ``m`` miceforest imputations of ``iterations`` sweeps on ``X``.
 
     ``device`` is LightGBM's ``device_type`` (``'cpu'`` or ``'gpu'``). Returns the
     wall-clock; on a failure (e.g. out of memory at scale) returns it in
     ``failed`` rather than raising, so the scale sweep records the choke point.
+
+    ``isolate=True`` runs the fit in a fresh spawned process (the timer still
+    brackets only the fit, inside that process). LightGBM's OpenCL ``gpu`` device
+    can abort the whole interpreter from native code instead of raising
+    (observed on Forge at n=1M, after earlier failed OpenCL attempts in the same
+    process); isolation turns that abort into a recorded failure.
     """
+    if isolate:
+        return _run_isolated(X, kinds, m=m, iterations=iterations,
+                             device=device, seed=seed)
     import miceforest as mf
 
     df = _to_dataframe(X, kinds)
@@ -75,3 +86,27 @@ def run_miceforest(
     except Exception as exc:  # OOM / backend failure is a recorded data point
         return MiceforestRun(elapsed_s=float("nan"), device=device,
                              failed=f"{type(exc).__name__}: {str(exc)[:160]}")
+
+
+def _child(q, X, kinds, m, iterations, device, seed):
+    q.put(run_miceforest(X, kinds, m=m, iterations=iterations,
+                         device=device, seed=seed))
+
+
+def _run_isolated(X, kinds, *, m, iterations, device, seed) -> MiceforestRun:
+    ctx = mp.get_context("spawn")
+    q = ctx.Queue()
+    p = ctx.Process(target=_child,
+                    args=(q, X, tuple(kinds), m, iterations, device, seed))
+    p.start()
+    result = None
+    while result is None and (p.is_alive() or not q.empty()):
+        try:
+            result = q.get(timeout=5)
+        except Exception:  # queue.Empty: keep waiting while the child lives
+            pass
+    p.join()
+    if result is not None:
+        return result
+    return MiceforestRun(elapsed_s=float("nan"), device=device,
+                         failed=f"process aborted (exit code {p.exitcode})")

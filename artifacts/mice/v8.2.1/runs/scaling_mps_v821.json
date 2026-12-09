@@ -1,0 +1,184 @@
+{
+  "schema": "validation-run/v1",
+  "env": {
+    "pystatistics_version": "8.2.1",
+    "install_source": "pypi",
+    "python": "3.13.18",
+    "numpy": "2.5.2",
+    "os": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "cpu": "arm",
+    "device": "mps",
+    "torch": "2.14.1",
+    "available_devices": [
+      "mps",
+      "cpu"
+    ],
+    "host": "powerhouse"
+  },
+  "config": {
+    "study": "scaling",
+    "slice": "vary_n",
+    "n": [
+      2000,
+      5000,
+      20000
+    ],
+    "p": 20,
+    "rate": 0.2,
+    "m": 20,
+    "maxit": 10,
+    "method": "pmm",
+    "seed": 20260617,
+    "backends": [
+      "cpu",
+      "gpu"
+    ],
+    "dgp": "make_complete+impose_mcar (synthetic, seeded)"
+  },
+  "records": [
+    {
+      "engine": "pystatistics:cpu",
+      "dataset": "n2000",
+      "n": 2000,
+      "p": 21,
+      "backend_name": "mice_cpu",
+      "precision": "fp64",
+      "parameterization": null,
+      "loglik": null,
+      "n_iter": null,
+      "converged": null,
+      "wall_median_s": 1.5002032918855548,
+      "wall_min_s": 1.4994050413370132,
+      "wall_max_s": 1.5027100825682282,
+      "wall_times_s": [
+        1.5027100825682282,
+        1.4994050413370132,
+        1.5002032918855548
+      ],
+      "m_imputations": 20,
+      "maxit": 10,
+      "method": "pmm",
+      "peak_mem_mb": 12.7
+    },
+    {
+      "engine": "pystatistics:gpu",
+      "dataset": "n2000",
+      "n": 2000,
+      "p": 21,
+      "backend_name": "mice_gpu",
+      "precision": "fp32",
+      "parameterization": null,
+      "loglik": null,
+      "n_iter": null,
+      "converged": null,
+      "wall_median_s": 0.9946327498182654,
+      "wall_min_s": 0.991096124984324,
+      "wall_max_s": 1.0167257506400347,
+      "wall_times_s": [
+        0.9946327498182654,
+        0.991096124984324,
+        1.0167257506400347
+      ],
+      "m_imputations": 20,
+      "maxit": 10,
+      "method": "pmm",
+      "peak_mem_mb": 70.9
+    },
+    {
+      "engine": "pystatistics:cpu",
+      "dataset": "n5000",
+      "n": 5000,
+      "p": 21,
+      "backend_name": "mice_cpu",
+      "precision": "fp64",
+      "parameterization": null,
+      "loglik": null,
+      "n_iter": null,
+      "converged": null,
+      "wall_median_s": 3.4499111669138074,
+      "wall_min_s": 3.445312083698809,
+      "wall_max_s": 3.4513975428417325,
+      "wall_times_s": [
+        3.4499111669138074,
+        3.4513975428417325,
+        3.445312083698809
+      ],
+      "m_imputations": 20,
+      "maxit": 10,
+      "method": "pmm",
+      "peak_mem_mb": 16.8
+    },
+    {
+      "engine": "pystatistics:gpu",
+      "dataset": "n5000",
+      "n": 5000,
+      "p": 21,
+      "backend_name": "mice_gpu",
+      "precision": "fp32",
+      "parameterization": null,
+      "loglik": null,
+      "n_iter": null,
+      "converged": null,
+      "wall_median_s": 0.9550255406647921,
+      "wall_min_s": 0.9405472921207547,
+      "wall_max_s": 0.9705143328756094,
+      "wall_times_s": [
+        0.9705143328756094,
+        0.9405472921207547,
+        0.9550255406647921
+      ],
+      "m_imputations": 20,
+      "maxit": 10,
+      "method": "pmm",
+      "peak_mem_mb": 117.1
+    },
+    {
+      "engine": "pystatistics:cpu",
+      "dataset": "n20000",
+      "n": 20000,
+      "p": 21,
+      "backend_name": "mice_cpu",
+      "precision": "fp64",
+      "parameterization": null,
+      "loglik": null,
+      "n_iter": null,
+      "converged": null,
+      "wall_median_s": 15.168902750127017,
+      "wall_min_s": 15.168718959204853,
+      "wall_max_s": 15.254553000442684,
+      "wall_times_s": [
+        15.168718959204853,
+        15.168902750127017,
+        15.254553000442684
+      ],
+      "m_imputations": 20,
+      "maxit": 10,
+      "method": "pmm",
+      "peak_mem_mb": 107.1
+    },
+    {
+      "engine": "pystatistics:gpu",
+      "dataset": "n20000",
+      "n": 20000,
+      "p": 21,
+      "backend_name": "mice_gpu",
+      "precision": "fp32",
+      "parameterization": null,
+      "loglik": null,
+      "n_iter": null,
+      "converged": null,
+      "wall_median_s": 1.1628206251189113,
+      "wall_min_s": 1.1598996249958873,
+      "wall_max_s": 1.1639451254159212,
+      "wall_times_s": [
+        1.1628206251189113,
+        1.1639451254159212,
+        1.1598996249958873
+      ],
+      "m_imputations": 20,
+      "maxit": 10,
+      "method": "pmm",
+      "peak_mem_mb": 1195.0
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+import sys, os, time, traceback
+B=os.path.expanduser("~/mice_bench_v821")
+sys.path.insert(0, B+"/drivers/mice"); sys.path.insert(0, B+"/drivers/_shared")
+import numpy as np, pystatistics, torch
+import study_common as sc
+from public_survey import load_curated
+ds, n = sys.argv[1], int(sys.argv[2])
+prob = load_curated(__import__("pathlib").Path(B+f"/extracts/{ds}.csv.gz"))
+sub = sc.subsample_rows(prob.X, n, sc.BASE_SEED); miss = sub[~np.isnan(sub).all(axis=1)]
+print("pystatistics", pystatistics.__version__, "torch", torch.__version__, ds, miss.shape, flush=True)
+t=time.time()
+try:
+    summary, sol = sc.fit_mice(miss, backend="gpu", m=20, maxit=10, seed=sc.BASE_SEED, repeats=1, column_kinds=prob.column_kinds)
+    print("OK", summary["median_s"], sol.backend_name, flush=True)
+except Exception as e:
+    print("FAILED", type(e).__name__, str(e)[:300], flush=True)
+print("wall", round(time.time()-t,1), flush=True)
+#### diag (one run per version, BRFSS 50k)
+== /Users/haishuo/mice_bench_v821/env/bin/python
+pystatistics 8.2.1 torch 2.14.1 brfss_2024 (50000, 14)
+OK 78.59276991710067 gpu_fp32
+wall 153.3
+== /Users/haishuo/mice_bench_v821/venv820/bin/python
+pystatistics 8.2.0 torch 2.14.1 brfss_2024 (50000, 14)
+FAILED ValidationError GPU MICE produced non-finite imputations. The predictors for an imputation target are degenerate (near-collinear / redundant or constant columns), so the regression has no stable solution. Remove the redundant columns or use backend='cpu'.
+wall 73.5
+== /Users/haishuo/mice_bench_v821/venv810/bin/python
+pystatistics 8.1.0 torch 2.14.1 brfss_2024 (50000, 14)
+FAILED ValidationError GPU MICE produced non-finite imputations. The predictors for an imputation target are degenerate (near-collinear / redundant or constant columns), so the regression has no stable solution. Remove the redundant columns or use backend='cpu'.
+wall 134.1
+DIAG-DONE
+#### diag2 (BRFSS 50k x3 per version + NHANES)
+== brfss 1 /Users/haishuo/mice_bench_v821/env/bin/python
+pystatistics 8.2.1 torch 2.14.1 brfss_2024 (50000, 14)
+FAILED ValidationError GPU MICE produced non-finite imputations. The predictors for an imputation target are degenerate (near-collinear / redundant or constant columns), so the regression has no stable solution. Remove the redundant columns or use backend='cpu'.
+wall 82.3
+== brfss 1 /Users/haishuo/mice_bench_v821/venv820/bin/python
+pystatistics 8.2.0 torch 2.14.1 brfss_2024 (50000, 14)
+FAILED ValidationError GPU MICE produced non-finite imputations. The predictors for an imputation target are degenerate (near-collinear / redundant or constant columns), so the regression has no stable solution. Remove the redundant columns or use backend='cpu'.
+wall 60.4
+== brfss 2 /Users/haishuo/mice_bench_v821/env/bin/python
+pystatistics 8.2.1 torch 2.14.1 brfss_2024 (50000, 14)
+FAILED ValidationError GPU MICE produced non-finite imputations. The predictors for an imputation target are degenerate (near-collinear / redundant or constant columns), so the regression has no stable solution. Remove the redundant columns or use backend='cpu'.
+wall 82.5
+== brfss 2 /Users/haishuo/mice_bench_v821/venv820/bin/python
+pystatistics 8.2.0 torch 2.14.1 brfss_2024 (50000, 14)
+OK 81.04033116623759 gpu_fp32
+wall 162.3
+== brfss 3 /Users/haishuo/mice_bench_v821/env/bin/python
+pystatistics 8.2.1 torch 2.14.1 brfss_2024 (50000, 14)
+FAILED ValidationError GPU MICE produced non-finite imputations. The predictors for an imputation target are degenerate (near-collinear / redundant or constant columns), so the regression has no stable solution. Remove the redundant columns or use backend='cpu'.
+wall 59.8
+== brfss 3 /Users/haishuo/mice_bench_v821/venv820/bin/python
+pystatistics 8.2.0 torch 2.14.1 brfss_2024 (50000, 14)
+FAILED ValidationError GPU MICE produced non-finite imputations. The predictors for an imputation target are degenerate (near-collinear / redundant or constant columns), so the regression has no stable solution. Remove the redundant columns or use backend='cpu'.
+wall 57.3
+== nhanes /Users/haishuo/mice_bench_v821/env/bin/python
+pystatistics 8.2.1 torch 2.14.1 nhanes_adults_1999_2018 (50000, 13)
+OK 86.37663241662085 gpu_fp32
+wall 167.0
+== nhanes /Users/haishuo/mice_bench_v821/venv820/bin/python
+pystatistics 8.2.0 torch 2.14.1 nhanes_adults_1999_2018 (50000, 13)
+OK 61.38060350064188 gpu_fp32
+wall 143.9
+DIAG2-DONE
+#### diag3 (NHANES 50k x3 per version)
+== nhanes 1 /Users/haishuo/mice_bench_v821/env/bin/python
+pystatistics 8.2.1 torch 2.14.1 nhanes_adults_1999_2018 (50000, 13)
+OK 80.22329149954021 gpu_fp32
+wall 166.6
+== nhanes 1 /Users/haishuo/mice_bench_v821/venv820/bin/python
+pystatistics 8.2.0 torch 2.14.1 nhanes_adults_1999_2018 (50000, 13)
+FAILED ValidationError GPU MICE produced non-finite imputations. The predictors for an imputation target are degenerate (near-collinear / redundant or constant columns), so the regression has no stable solution. Remove the redundant columns or use backend='cpu'.
+wall 60.1
+== nhanes 2 /Users/haishuo/mice_bench_v821/env/bin/python
+pystatistics 8.2.1 torch 2.14.1 nhanes_adults_1999_2018 (50000, 13)
+OK 86.23332187533379 gpu_fp32
+wall 172.7
+== nhanes 2 /Users/haishuo/mice_bench_v821/venv820/bin/python
+pystatistics 8.2.0 torch 2.14.1 nhanes_adults_1999_2018 (50000, 13)
+OK 82.23753420915455 gpu_fp32
+wall 156.2
+== nhanes 3 /Users/haishuo/mice_bench_v821/env/bin/python
+pystatistics 8.2.1 torch 2.14.1 nhanes_adults_1999_2018 (50000, 13)
+OK 80.29096758272499 gpu_fp32
+wall 166.7
+== nhanes 3 /Users/haishuo/mice_bench_v821/venv820/bin/python
+pystatistics 8.2.0 torch 2.14.1 nhanes_adults_1999_2018 (50000, 13)
+OK 82.2110557500273 gpu_fp32
+wall 142.7
+DIAG3-DONE

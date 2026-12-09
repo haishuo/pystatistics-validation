@@ -51,8 +51,9 @@ def _pystat(X, kinds, backend: str, m: int, maxit: int) -> dict[str, Any]:
 
 
 def _mf(X, kinds, m: int, maxit: int, device: str) -> dict[str, Any]:
+    # The gpu (OpenCL) device runs in its own process: it can abort natively.
     r = run_miceforest(X, kinds, m=m, iterations=maxit, device=device,
-                       seed=sc.BASE_SEED)
+                       seed=sc.BASE_SEED, isolate=(device == "gpu"))
     return {"elapsed_s": None if r.failed else r.elapsed_s, "device": r.device,
             "failed": r.failed}
 
@@ -107,7 +108,8 @@ def main(argv: list[str] | None = None) -> int:
               "survey_sizes": survey_sizes,
               "m": args.m, "maxit": args.maxit, "cpu_max": args.cpu_max,
               "rate": args.rate, "seed": sc.BASE_SEED,
-              "dgp": "make_mixed(seed) + impose_mcar(seed+1)"}
+              "dgp": "make_mixed(seed) + impose_mcar(seed+1)",
+              "miceforest_gpu_isolated": True}
     extra_env = {"miceforest": miceforest.__version__, "lightgbm": lightgbm.__version__}
     records: list[dict[str, Any]] = []
 
