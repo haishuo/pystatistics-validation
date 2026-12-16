@@ -202,8 +202,16 @@ The failure predates 8.2.1 (8.1.0 has no ridge change and fails the same way)
 and is non-deterministic at a fixed seed, so it comes from run-to-run variation
 in FP32 MPS arithmetic on a problem near the edge of FP32 stability, not from
 the release. CUDA FP32 and the M5 Pro's MPS completed both cells in every run so
-far. This is a robustness defect in the GPU backend that should be filed
-against pystatistics; the CPU backend is unaffected.
+far. The CPU backend is unaffected.
+
+**Resolved in 8.2.2** (2026-12-15). The cause was a wrong FP32 matrix product
+from torch 2.14.1's MPS backend feeding the `polyreg` Hessian; 8.2.2 recomputes
+a failed FP32 `polyreg`/`logreg` factor in double precision on the host. With
+PyPI 8.2.2 on Powerhouse (fresh environment, same cell and seed), BRFSS
+n=50,000 on MPS completed 3 of 3 runs (56.3 / 57.1 / 63.0 s) and NHANES
+n=50,000 1 of 1 (86.3 s); log appended to the diagnostic file. On Forge the fix
+leaves the CUDA imputations bit-for-bit identical to 8.2.1 on both cells. The
+tables in this report remain the 8.2.1 results.
 
 ### vs miceforest (m=5, 5 iterations) — `vs_miceforest_cuda_v821.json`, `vs_miceforest_brfss_cuda_v821.json`
 

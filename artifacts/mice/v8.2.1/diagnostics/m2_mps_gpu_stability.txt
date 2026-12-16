@@ -89,3 +89,29 @@ pystatistics 8.2.0 torch 2.14.1 nhanes_adults_1999_2018 (50000, 13)
 OK 82.2110557500273 gpu_fp32
 wall 142.7
 DIAG3-DONE
+
+#### 2026-12-15: rerun with PyPI pystatistics 8.2.2 (torch 2.14.1), fresh venv
+#!/bin/bash
+cd ~/mice_diag
+export VALIDATION_ARTIFACT_ROOT=$HOME/mice_diag/art PYTHONPATH=$HOME/mice_bench_v821 KMP_DUPLICATE_LIB_OK=TRUE PATH=$HOME/mice_bench_v821/env/bin:$PATH
+PY=$HOME/mice_bench_v821/venv822/bin/python
+for i in 1 2 3; do echo "== brfss $i 8.2.2"; $PY -W ignore brfss_gpu.py brfss_2024 50000; done
+echo "== nhanes 1 8.2.2"; $PY -W ignore brfss_gpu.py nhanes_adults_1999_2018 50000
+echo DIAG822-DONE
+== brfss 1 8.2.2
+pystatistics 8.2.2 torch 2.14.1 brfss_2024 (50000, 14)
+OK 56.28480079211295 gpu_fp32
+wall 119.5
+== brfss 2 8.2.2
+pystatistics 8.2.2 torch 2.14.1 brfss_2024 (50000, 14)
+OK 57.14175612479448 gpu_fp32
+wall 120.5
+== brfss 3 8.2.2
+pystatistics 8.2.2 torch 2.14.1 brfss_2024 (50000, 14)
+OK 63.04727462492883 gpu_fp32
+wall 126.3
+== nhanes 1 8.2.2
+pystatistics 8.2.2 torch 2.14.1 nhanes_adults_1999_2018 (50000, 13)
+OK 86.27639441564679 gpu_fp32
+wall 172.2
+DIAG822-DONE
