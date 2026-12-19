@@ -49,8 +49,8 @@ change a published figure.
    reads the version from the *imported module*, never `importlib.metadata`),
    `serialize` (freeze to the artifact schema), `rrunner` (R subprocess bridge),
    and dataset curation/IO where generally useful. It runs against a **PyPI-installed**
-   pystatistics of the same version — never the local checkout. *(Migration of this
-   core out of the paper `code/` dirs is in progress.)*
+   pystatistics of the same version — never the local checkout. (The papers keep
+   only frozen copies, under their `replication/vendor/`.)
 
 2. **This repo — evidence + reports.**
    - `artifacts/<subsystem>/v<X.Y.Z>/` — frozen evidence, keyed **subsystem × version ×
@@ -83,12 +83,14 @@ from frozen artifacts. Numbers are never authored in a report.
 
 ## Roadmap
 
-- **Wave 1 (in progress):** `mvnmle` (v3.18.0) and `mice` — they have mature
-  harnesses, manuscripts, and frozen results; they prove the pipeline end to end.
-- **Wave 2:** rebuild the broad correctness corpus (lm, glm, anova, pca, survival,
-  descriptive, …) under this architecture, salvaging the R references in `_archive/`.
-- **Wave 3:** `pystatsbio` gets its own analogous validation architecture (harness
-  in the pystatsbio repo, reports for its subsystems).
+- **Wave 1 (done):** `mvnmle` and `mice`, now regenerated at each release that
+  changes them (latest: mvnmle v8.0.0, mice v8.2.2).
+- **Wave 2 (done at v5.0.0):** the broad correctness corpus (regression, anova,
+  descriptive, hypothesis, gam, mixed, montecarlo, multivariate, ordinal,
+  multinomial, survival, timeseries) under this architecture.
+- **Wave 3 (started):** `pystatsbio` gets its own analogous validation architecture.
+  Its harness core (`pystatsbioval`) is in the pystatsbio repo; its reports are
+  still to come.
 
 ## Invariants
 
