@@ -84,7 +84,7 @@ from frozen artifacts. Numbers are never authored in a report.
 ## Roadmap
 
 - **Wave 1 (done):** `mvnmle` and `mice`, now regenerated at each release that
-  changes them (latest: mvnmle v8.0.0, mice v8.2.2).
+  changes them (latest: mvnmle v8.2.2, mice v8.2.2).
 - **Wave 2 (done at v5.0.0):** the broad correctness corpus (regression, anova,
   descriptive, hypothesis, gam, mixed, montecarlo, multivariate, ordinal,
   multinomial, survival, timeseries) under this architecture.

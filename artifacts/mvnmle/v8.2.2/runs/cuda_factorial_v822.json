@@ -1,0 +1,244 @@
+{
+  "records": [
+    {
+      "backend": "cuda",
+      "survey": "simw",
+      "p": 25,
+      "trace": "solve",
+      "grad": "autodiff",
+      "objective_ms": 4.9,
+      "gradient_ms": 161.81,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "cuda",
+      "survey": "simw",
+      "p": 25,
+      "trace": "solve",
+      "grad": "analytic",
+      "objective_ms": 4.9,
+      "gradient_ms": 155.39,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "cuda",
+      "survey": "simw",
+      "p": 25,
+      "trace": "blocked",
+      "grad": "autodiff",
+      "objective_ms": 11.03,
+      "gradient_ms": 167.1,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "cuda",
+      "survey": "simw",
+      "p": 25,
+      "trace": "blocked",
+      "grad": "analytic",
+      "objective_ms": 11.03,
+      "gradient_ms": 161.76,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "cuda",
+      "survey": "simw",
+      "p": 50,
+      "trace": "solve",
+      "grad": "autodiff",
+      "objective_ms": 25.2,
+      "gradient_ms": 673.86,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "cuda",
+      "survey": "simw",
+      "p": 50,
+      "trace": "solve",
+      "grad": "analytic",
+      "objective_ms": 25.2,
+      "gradient_ms": 638.27,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "cuda",
+      "survey": "simw",
+      "p": 50,
+      "trace": "blocked",
+      "grad": "autodiff",
+      "objective_ms": 45.86,
+      "gradient_ms": 687.1,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "cuda",
+      "survey": "simw",
+      "p": 50,
+      "trace": "blocked",
+      "grad": "analytic",
+      "objective_ms": 45.86,
+      "gradient_ms": 661.5,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "cuda",
+      "survey": "simw",
+      "p": 100,
+      "trace": "solve",
+      "grad": "autodiff",
+      "objective_ms": 95.3,
+      "gradient_ms": 2677.38,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "cuda",
+      "survey": "simw",
+      "p": 100,
+      "trace": "solve",
+      "grad": "analytic",
+      "objective_ms": 95.3,
+      "gradient_ms": 2531.06,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "cuda",
+      "survey": "simw",
+      "p": 100,
+      "trace": "blocked",
+      "grad": "autodiff",
+      "objective_ms": 209.33,
+      "gradient_ms": 2762.35,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "cuda",
+      "survey": "simw",
+      "p": 100,
+      "trace": "blocked",
+      "grad": "analytic",
+      "objective_ms": 209.33,
+      "gradient_ms": 2653.07,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "cuda",
+      "survey": "simg",
+      "p": 25,
+      "trace": "solve",
+      "grad": "autodiff",
+      "objective_ms": 0.32,
+      "gradient_ms": 5.07,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "cuda",
+      "survey": "simg",
+      "p": 25,
+      "trace": "solve",
+      "grad": "analytic",
+      "objective_ms": 0.32,
+      "gradient_ms": 4.68,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "cuda",
+      "survey": "simg",
+      "p": 25,
+      "trace": "blocked",
+      "grad": "autodiff",
+      "objective_ms": 0.57,
+      "gradient_ms": 5.24,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "cuda",
+      "survey": "simg",
+      "p": 25,
+      "trace": "blocked",
+      "grad": "analytic",
+      "objective_ms": 0.57,
+      "gradient_ms": 4.88,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "cuda",
+      "survey": "simg",
+      "p": 50,
+      "trace": "solve",
+      "grad": "autodiff",
+      "objective_ms": 4.69,
+      "gradient_ms": 147.26,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "cuda",
+      "survey": "simg",
+      "p": 50,
+      "trace": "solve",
+      "grad": "analytic",
+      "objective_ms": 4.69,
+      "gradient_ms": 140.56,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "cuda",
+      "survey": "simg",
+      "p": 50,
+      "trace": "blocked",
+      "grad": "autodiff",
+      "objective_ms": 9.36,
+      "gradient_ms": 150.67,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "cuda",
+      "survey": "simg",
+      "p": 50,
+      "trace": "blocked",
+      "grad": "analytic",
+      "objective_ms": 9.36,
+      "gradient_ms": 145.5,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "cuda",
+      "survey": "simg",
+      "p": 100,
+      "trace": "solve",
+      "grad": "autodiff",
+      "objective_ms": 55.94,
+      "gradient_ms": 2631.26,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "cuda",
+      "survey": "simg",
+      "p": 100,
+      "trace": "solve",
+      "grad": "analytic",
+      "objective_ms": 55.94,
+      "gradient_ms": 2546.03,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "cuda",
+      "survey": "simg",
+      "p": 100,
+      "trace": "blocked",
+      "grad": "autodiff",
+      "objective_ms": 117.92,
+      "gradient_ms": 2675.43,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "cuda",
+      "survey": "simg",
+      "p": 100,
+      "trace": "blocked",
+      "grad": "analytic",
+      "objective_ms": 117.92,
+      "gradient_ms": 2612.38,
+      "version": "8.2.2"
+    }
+  ]
+}

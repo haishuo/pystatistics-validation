@@ -19,6 +19,8 @@ shared harness `pystatsval`; the paper is now a downstream consumer (see its
 | `se_autodiff_check.py` | analytic observed information vs an exact torch-autodiff Hessian (fp64); also scores lavaan's `h1` and numerical `hessian` options |
 | `se_coverage.py` | Monte Carlo coverage of the nominal 95% intervals (means, SDs, variances, covariances, correlations) under MAR, p ∈ {3,5} × n ∈ {100,500} |
 | (shared) `se_datasets.py` | the four SE problems: `apple`, `missvals`, simulated `mar_scaled`, raw `nhanes_cardio` |
+| `compare_norm.py` + `r_norm_em.R` | CPU-vs-R `norm` (Schafer's EM: `prelim.norm` + `em.norm`) on the same problems, at two EM criteria (1e-4, 1e-8); both optima scored by one NumPy observed-data log-likelihood, so `loglik_deficit` (pystatistics − norm) compares like with like. No dimension limit, unlike `mvnmle` (from v8.2.2 on) |
+| `build_nhanes_wide.py` + `nhanes_wide_pins.json` | builds the `nhanes_wide` problem (NHANES 2011–2018 adults, 73 lab/exam/exposure columns, log scale for concentrations) from 71 SHA-256-pinned CDC files; documents every exclusion (derived composites, duplicates, detection-limit-floored analytes); writes the CSV, a provenance JSON and the store `.h5` (from v8.2.2 on) |
 | `collinearity_screening.py` | census of columns replaced by the collinearity screen per (survey, p) — curation-only, no `pystatistics` (Setup §) |
 | (shared) `../_shared/survey_io.py`, `curate.py` | survey `.h5` → curated MVN problem |
 

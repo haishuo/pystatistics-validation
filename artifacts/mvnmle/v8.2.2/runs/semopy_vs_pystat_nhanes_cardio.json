@@ -1,0 +1,16 @@
+{
+  "records": [
+    {
+      "survey": "nhanes_cardio",
+      "p": 11,
+      "n": 5569,
+      "pystatistics_version": "8.2.2",
+      "pystat_s": 0.7768492908217013,
+      "pystat_loglik": -5638.803151243203,
+      "semopy_s": 3.978261874988675,
+      "sigma_max_abs_diff": 1.0502524099834212,
+      "sigma_rel_fro": 0.8253711383628751,
+      "speedup_semopy_over_pystat": 5.121021441341248
+    }
+  ]
+}

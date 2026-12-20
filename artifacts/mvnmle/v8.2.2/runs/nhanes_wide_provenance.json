@@ -1,0 +1,943 @@
+{
+ "name": "nhanes_wide",
+ "n": 22617,
+ "p": 73,
+ "cycles": [
+  "2011-2012",
+  "2013-2014",
+  "2015-2016",
+  "2017-2018"
+ ],
+ "adult_min_age": 20,
+ "n_patterns": 1112,
+ "missing_frac": 0.26068401693234755,
+ "complete_cases": 0,
+ "max_floor_frac": 0.4,
+ "floor_fractions": {
+  "log_blood_cadmium": 0.0837,
+  "log_blood_lead": 0.0025,
+  "log_blood_manganese": 0.0003,
+  "log_blood_mercury": 0.1044,
+  "log_blood_selenium": 0.0003,
+  "log_cotinine": 0.3161,
+  "log_crp": 0.0257,
+  "log_insulin": 0.0013,
+  "log_mepfosaa": 0.5123,
+  "log_pfde": 0.1855,
+  "log_pfhxs": 0.0143,
+  "log_pfna": 0.028,
+  "log_pfuna": 0.438,
+  "log_u_antimony": 0.2742,
+  "log_u_arsenic_acid": 0.9644,
+  "log_u_arsenobetaine": 0.5006,
+  "log_u_arsenocholine": 0.8689,
+  "log_u_arsenous": 0.5323,
+  "log_u_barium": 0.0048,
+  "log_u_cadmium": 0.0711,
+  "log_u_cesium": 0.0006,
+  "log_u_cobalt": 0.0027,
+  "log_u_dma": 0.2452,
+  "log_u_iodine": 0.0006,
+  "log_u_lead": 0.0128,
+  "log_u_manganese": 0.6053,
+  "log_u_mma": 0.4943,
+  "log_u_molybdenum": 0.0006,
+  "log_u_thallium": 0.0051,
+  "log_u_tin": 0.0979,
+  "log_u_tungsten": 0.1676
+ },
+ "dropped_detection_screen": [
+  "log_mepfosaa",
+  "log_pfuna",
+  "log_u_arsenic_acid",
+  "log_u_arsenobetaine",
+  "log_u_arsenocholine",
+  "log_u_arsenous",
+  "log_u_manganese",
+  "log_u_mma"
+ ],
+ "dropped_by_design": [
+  "LBXSGB globulin (= total protein - albumin)",
+  "LBXSOSSI osmolality (linear in sodium, glucose, urea nitrogen)",
+  "LBXSCH biochemistry-panel cholesterol (second assay of LBXTC)",
+  "LBXHCT/LBXMCHSI/LBXMC haematocrit, MCH, MCHC (functions of RBC, Hgb, MCV)",
+  "LBDLYMNO/LBDMONO/LBDNENO/LBDEONO/LBDBANO absolute counts (percent x WBC)",
+  "LBXBAPCT basophil percent (the five differential percents sum to 100)",
+  "LBDLDL* LDL cholesterol (computed from TC, HDL, TG)",
+  "LBXVD2MS/LBXVD3MS/LBXVE3MS vitamin D components (sum to LBXVIDMS)",
+  "LBXTR/LBXIN fasting triglycerides (the full-sample serum LBXSTR is kept)",
+  "all *SI unit duplicates (exact rescalings)"
+ ],
+ "columns": [
+  {
+   "name": "age",
+   "source": "DEMO:RIDAGEYR",
+   "log": false,
+   "unit": "years",
+   "description": "Age at screening"
+  },
+  {
+   "name": "income_poverty_ratio",
+   "source": "DEMO:INDFMPIR",
+   "log": false,
+   "unit": "ratio",
+   "description": "Family income to poverty ratio"
+  },
+  {
+   "name": "weight",
+   "source": "BMX:BMXWT",
+   "log": false,
+   "unit": "kg",
+   "description": "Weight"
+  },
+  {
+   "name": "height",
+   "source": "BMX:BMXHT",
+   "log": false,
+   "unit": "cm",
+   "description": "Standing height"
+  },
+  {
+   "name": "bmi",
+   "source": "BMX:BMXBMI",
+   "log": false,
+   "unit": "kg/m2",
+   "description": "Body mass index"
+  },
+  {
+   "name": "waist",
+   "source": "BMX:BMXWAIST",
+   "log": false,
+   "unit": "cm",
+   "description": "Waist circumference"
+  },
+  {
+   "name": "arm_length",
+   "source": "BMX:BMXARML",
+   "log": false,
+   "unit": "cm",
+   "description": "Upper arm length"
+  },
+  {
+   "name": "arm_circ",
+   "source": "BMX:BMXARMC",
+   "log": false,
+   "unit": "cm",
+   "description": "Arm circumference"
+  },
+  {
+   "name": "leg_length",
+   "source": "BMX:BMXLEG",
+   "log": false,
+   "unit": "cm",
+   "description": "Upper leg length"
+  },
+  {
+   "name": "sbp",
+   "source": "BPX:BPXSY1",
+   "log": false,
+   "unit": "mm Hg",
+   "description": "Systolic blood pressure, 1st reading"
+  },
+  {
+   "name": "dbp",
+   "source": "BPX:BPXDI1",
+   "log": false,
+   "unit": "mm Hg",
+   "description": "Diastolic blood pressure, 1st reading"
+  },
+  {
+   "name": "pulse",
+   "source": "BPX:BPXPLS",
+   "log": false,
+   "unit": "beats/min",
+   "description": "60-second pulse"
+  },
+  {
+   "name": "log_alt",
+   "source": "BIOPRO:LBXSATSI",
+   "log": true,
+   "unit": "log U/L",
+   "description": "Alanine aminotransferase"
+  },
+  {
+   "name": "albumin",
+   "source": "BIOPRO:LBXSAL",
+   "log": false,
+   "unit": "g/dL",
+   "description": "Albumin"
+  },
+  {
+   "name": "log_alp",
+   "source": "BIOPRO:LBXSAPSI",
+   "log": true,
+   "unit": "log IU/L",
+   "description": "Alkaline phosphatase"
+  },
+  {
+   "name": "log_ast",
+   "source": "BIOPRO:LBXSASSI",
+   "log": true,
+   "unit": "log U/L",
+   "description": "Aspartate aminotransferase"
+  },
+  {
+   "name": "bicarbonate",
+   "source": "BIOPRO:LBXSC3SI",
+   "log": false,
+   "unit": "mmol/L",
+   "description": "Bicarbonate"
+  },
+  {
+   "name": "log_bun",
+   "source": "BIOPRO:LBXSBU",
+   "log": true,
+   "unit": "log mg/dL",
+   "description": "Blood urea nitrogen"
+  },
+  {
+   "name": "chloride",
+   "source": "BIOPRO:LBXSCLSI",
+   "log": false,
+   "unit": "mmol/L",
+   "description": "Chloride"
+  },
+  {
+   "name": "log_cpk",
+   "source": "BIOPRO:LBXSCK",
+   "log": true,
+   "unit": "log IU/L",
+   "description": "Creatine phosphokinase"
+  },
+  {
+   "name": "log_creatinine",
+   "source": "BIOPRO:LBXSCR",
+   "log": true,
+   "unit": "log mg/dL",
+   "description": "Serum creatinine"
+  },
+  {
+   "name": "log_glucose_serum",
+   "source": "BIOPRO:LBXSGL",
+   "log": true,
+   "unit": "log mg/dL",
+   "description": "Serum glucose (non-fasting)"
+  },
+  {
+   "name": "log_ggt",
+   "source": "BIOPRO:LBXSGTSI",
+   "log": true,
+   "unit": "log IU/L",
+   "description": "Gamma glutamyl transferase"
+  },
+  {
+   "name": "iron",
+   "source": "BIOPRO:LBXSIR",
+   "log": false,
+   "unit": "ug/dL",
+   "description": "Serum iron"
+  },
+  {
+   "name": "log_ldh",
+   "source": "BIOPRO:LBXSLDSI",
+   "log": true,
+   "unit": "log IU/L",
+   "description": "Lactate dehydrogenase"
+  },
+  {
+   "name": "phosphorus",
+   "source": "BIOPRO:LBXSPH",
+   "log": false,
+   "unit": "mg/dL",
+   "description": "Phosphorus"
+  },
+  {
+   "name": "potassium",
+   "source": "BIOPRO:LBXSKSI",
+   "log": false,
+   "unit": "mmol/L",
+   "description": "Potassium"
+  },
+  {
+   "name": "sodium",
+   "source": "BIOPRO:LBXSNASI",
+   "log": false,
+   "unit": "mmol/L",
+   "description": "Sodium"
+  },
+  {
+   "name": "log_bilirubin",
+   "source": "BIOPRO:LBXSTB",
+   "log": true,
+   "unit": "log mg/dL",
+   "description": "Total bilirubin"
+  },
+  {
+   "name": "calcium",
+   "source": "BIOPRO:LBXSCA",
+   "log": false,
+   "unit": "mg/dL",
+   "description": "Total calcium"
+  },
+  {
+   "name": "total_protein",
+   "source": "BIOPRO:LBXSTP",
+   "log": false,
+   "unit": "g/dL",
+   "description": "Total protein"
+  },
+  {
+   "name": "log_trig",
+   "source": "BIOPRO:LBXSTR",
+   "log": true,
+   "unit": "log mg/dL",
+   "description": "Triglycerides (non-fasting serum)"
+  },
+  {
+   "name": "uric_acid",
+   "source": "BIOPRO:LBXSUA",
+   "log": false,
+   "unit": "mg/dL",
+   "description": "Uric acid"
+  },
+  {
+   "name": "log_wbc",
+   "source": "CBC:LBXWBCSI",
+   "log": true,
+   "unit": "log 1000 cells/uL",
+   "description": "White blood cell count"
+  },
+  {
+   "name": "lymph_pct",
+   "source": "CBC:LBXLYPCT",
+   "log": false,
+   "unit": "%",
+   "description": "Lymphocyte percent"
+  },
+  {
+   "name": "mono_pct",
+   "source": "CBC:LBXMOPCT",
+   "log": false,
+   "unit": "%",
+   "description": "Monocyte percent"
+  },
+  {
+   "name": "neut_pct",
+   "source": "CBC:LBXNEPCT",
+   "log": false,
+   "unit": "%",
+   "description": "Segmented neutrophil percent"
+  },
+  {
+   "name": "eos_pct",
+   "source": "CBC:LBXEOPCT",
+   "log": false,
+   "unit": "%",
+   "description": "Eosinophil percent"
+  },
+  {
+   "name": "rbc",
+   "source": "CBC:LBXRBCSI",
+   "log": false,
+   "unit": "million cells/uL",
+   "description": "Red blood cell count"
+  },
+  {
+   "name": "hemoglobin",
+   "source": "CBC:LBXHGB",
+   "log": false,
+   "unit": "g/dL",
+   "description": "Hemoglobin"
+  },
+  {
+   "name": "mcv",
+   "source": "CBC:LBXMCVSI",
+   "log": false,
+   "unit": "fL",
+   "description": "Mean cell volume"
+  },
+  {
+   "name": "log_rdw",
+   "source": "CBC:LBXRDW",
+   "log": true,
+   "unit": "log %",
+   "description": "Red cell distribution width"
+  },
+  {
+   "name": "platelets",
+   "source": "CBC:LBXPLTSI",
+   "log": false,
+   "unit": "1000 cells/uL",
+   "description": "Platelet count"
+  },
+  {
+   "name": "mpv",
+   "source": "CBC:LBXMPSI",
+   "log": false,
+   "unit": "fL",
+   "description": "Mean platelet volume"
+  },
+  {
+   "name": "tot_chol",
+   "source": "TCHOL:LBXTC",
+   "log": false,
+   "unit": "mg/dL",
+   "description": "Total cholesterol"
+  },
+  {
+   "name": "log_hdl",
+   "source": "HDL:LBDHDD",
+   "log": true,
+   "unit": "log mg/dL",
+   "description": "Direct HDL cholesterol"
+  },
+  {
+   "name": "log_hba1c",
+   "source": "GHB:LBXGH",
+   "log": true,
+   "unit": "log %",
+   "description": "Glycohemoglobin"
+  },
+  {
+   "name": "log_glucose_fasting",
+   "source": "GLU:LBXGLU",
+   "log": true,
+   "unit": "log mg/dL",
+   "description": "Fasting plasma glucose"
+  },
+  {
+   "name": "log_insulin",
+   "source": "INS:LBXIN",
+   "log": true,
+   "unit": "log uU/mL",
+   "description": "Fasting insulin"
+  },
+  {
+   "name": "log_blood_lead",
+   "source": "PBCD:LBXBPB",
+   "log": true,
+   "unit": "log ug/dL",
+   "description": "Blood lead"
+  },
+  {
+   "name": "log_blood_cadmium",
+   "source": "PBCD:LBXBCD",
+   "log": true,
+   "unit": "log ug/L",
+   "description": "Blood cadmium"
+  },
+  {
+   "name": "log_blood_mercury",
+   "source": "PBCD:LBXTHG",
+   "log": true,
+   "unit": "log ug/L",
+   "description": "Blood mercury, total"
+  },
+  {
+   "name": "log_blood_selenium",
+   "source": "PBCD:LBXBSE",
+   "log": true,
+   "unit": "log ug/L",
+   "description": "Blood selenium"
+  },
+  {
+   "name": "log_blood_manganese",
+   "source": "PBCD:LBXBMN",
+   "log": true,
+   "unit": "log ug/L",
+   "description": "Blood manganese"
+  },
+  {
+   "name": "log_cotinine",
+   "source": "COT:LBXCOT",
+   "log": true,
+   "unit": "log ng/mL",
+   "description": "Serum cotinine"
+  },
+  {
+   "name": "vitamin_d",
+   "source": "VID:LBXVIDMS",
+   "log": false,
+   "unit": "nmol/L",
+   "description": "25-hydroxyvitamin D (D2 + D3)"
+  },
+  {
+   "name": "log_ferritin",
+   "source": "FERTIN:LBXFER",
+   "log": true,
+   "unit": "log ng/mL",
+   "description": "Ferritin"
+  },
+  {
+   "name": "log_crp",
+   "source": "HSCRP:LBXHSCRP",
+   "log": true,
+   "unit": "log mg/L",
+   "description": "High-sensitivity C-reactive protein"
+  },
+  {
+   "name": "log_u_barium",
+   "source": "UM:URXUBA",
+   "log": true,
+   "unit": "log ug/L",
+   "description": "Urine barium"
+  },
+  {
+   "name": "log_u_cadmium",
+   "source": "UM:URXUCD",
+   "log": true,
+   "unit": "log ug/L",
+   "description": "Urine cadmium"
+  },
+  {
+   "name": "log_u_cobalt",
+   "source": "UM:URXUCO",
+   "log": true,
+   "unit": "log ug/L",
+   "description": "Urine cobalt"
+  },
+  {
+   "name": "log_u_cesium",
+   "source": "UM:URXUCS",
+   "log": true,
+   "unit": "log ug/L",
+   "description": "Urine cesium"
+  },
+  {
+   "name": "log_u_molybdenum",
+   "source": "UM:URXUMO",
+   "log": true,
+   "unit": "log ug/L",
+   "description": "Urine molybdenum"
+  },
+  {
+   "name": "log_u_lead",
+   "source": "UM:URXUPB",
+   "log": true,
+   "unit": "log ug/L",
+   "description": "Urine lead"
+  },
+  {
+   "name": "log_u_antimony",
+   "source": "UM:URXUSB",
+   "log": true,
+   "unit": "log ug/L",
+   "description": "Urine antimony"
+  },
+  {
+   "name": "log_u_tin",
+   "source": "UM:URXUSN",
+   "log": true,
+   "unit": "log ug/L",
+   "description": "Urine tin"
+  },
+  {
+   "name": "log_u_thallium",
+   "source": "UM:URXUTL",
+   "log": true,
+   "unit": "log ug/L",
+   "description": "Urine thallium"
+  },
+  {
+   "name": "log_u_tungsten",
+   "source": "UM:URXUTU",
+   "log": true,
+   "unit": "log ug/L",
+   "description": "Urine tungsten"
+  },
+  {
+   "name": "log_u_dma",
+   "source": "UAS:URXUDMA",
+   "log": true,
+   "unit": "log ug/L",
+   "description": "Urinary dimethylarsinic acid"
+  },
+  {
+   "name": "log_u_iodine",
+   "source": "UIO:URXUIO",
+   "log": true,
+   "unit": "log ug/L",
+   "description": "Urine iodine"
+  },
+  {
+   "name": "log_pfde",
+   "source": "PFAS:LBXPFDE",
+   "log": true,
+   "unit": "log ng/mL",
+   "description": "Perfluorodecanoic acid"
+  },
+  {
+   "name": "log_pfhxs",
+   "source": "PFAS:LBXPFHS",
+   "log": true,
+   "unit": "log ng/mL",
+   "description": "Perfluorohexane sulfonic acid"
+  },
+  {
+   "name": "log_pfna",
+   "source": "PFAS:LBXPFNA",
+   "log": true,
+   "unit": "log ng/mL",
+   "description": "Perfluorononanoic acid"
+  }
+ ],
+ "sources": [
+  {
+   "file": "BIOPRO_G.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/BIOPRO_G.xpt",
+   "sha256": "8c3a0b1bea79ff79c5600ad6a76c4206a7d689479f94ae81da6360058eda5d05"
+  },
+  {
+   "file": "BMX_G.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/BMX_G.xpt",
+   "sha256": "4814bfc3047ed400b9d43d285f8c3ea7c940ac6489404a9b699579715d158ec3"
+  },
+  {
+   "file": "BPX_G.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/BPX_G.xpt",
+   "sha256": "1dd66110f41465d601cd54f1e3c6010baafb9375f09fbcaa3aef2536876146fd"
+  },
+  {
+   "file": "CBC_G.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/CBC_G.xpt",
+   "sha256": "f5fd08c8f7564d73429579620f3dab4aec48cfdb0a908e450c0ea849d80589c0"
+  },
+  {
+   "file": "COTNAL_G.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/COTNAL_G.xpt",
+   "sha256": "5b723826768e33565f35fc8422ebdf5640ee286373f359701ef8489ec0f372ef"
+  },
+  {
+   "file": "DEMO_G.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/DEMO_G.xpt",
+   "sha256": "eaf0525d1952626885af3e935415a1f66ad62c18698080e7354789c125af252d"
+  },
+  {
+   "file": "GHB_G.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/GHB_G.xpt",
+   "sha256": "8ff7cc95461fdfd47d2c9640b944a2bcd45926a3c0e64c98a09a4cef6c0f88d7"
+  },
+  {
+   "file": "GLU_G.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/GLU_G.xpt",
+   "sha256": "e9c3816dbdfc21cd53a23d63c3610d2550662ee41a21df0a5b72c4a16cd1a8fd"
+  },
+  {
+   "file": "HDL_G.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/HDL_G.xpt",
+   "sha256": "ffc060d394cc487f3206462fdfc77648bdbdd6e279bfc5dd8e9cbba3ccdcac4f"
+  },
+  {
+   "file": "PBCD_G.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/PBCD_G.xpt",
+   "sha256": "996cc3daaae69bf043785b274b02d4921dd2e49ec819c528707752d675ebd191"
+  },
+  {
+   "file": "PFC_G.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/PFC_G.xpt",
+   "sha256": "79f942feaae64413ed14bf0edec641b5dbfa596a37d8661d24b79ae688938b7d"
+  },
+  {
+   "file": "TCHOL_G.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/TCHOL_G.xpt",
+   "sha256": "08682d7bcee71c1a5c5d977ebfe5f55eda43354a4ff76b07c3fbb487075e0731"
+  },
+  {
+   "file": "UAS_G.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/UAS_G.xpt",
+   "sha256": "d85e47284f89bc81b86f436311bfa8a0bc10c41b3a31b8b8116199c07a4fff62"
+  },
+  {
+   "file": "UHM_G.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/UHM_G.xpt",
+   "sha256": "7fcb755b18a6d995b0e3cc93a06b7831432549676b64d079cb1453b034dc14f1"
+  },
+  {
+   "file": "UIO_G.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/UIO_G.xpt",
+   "sha256": "f4bc8170235564f3345d749bb146681ae152332cf886fdef6b06af441344197f"
+  },
+  {
+   "file": "VID_G.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/VID_G.xpt",
+   "sha256": "c8e3868b2d497b31b3c6378ed715379a4e8772d1f1aacea47e32854d7574f54c"
+  },
+  {
+   "file": "BIOPRO_H.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/BIOPRO_H.xpt",
+   "sha256": "b114fde7fc46933e6b4e3f620b8e7b61ea5b46f82121c0dc05a7b8c1fbdd0548"
+  },
+  {
+   "file": "BMX_H.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/BMX_H.xpt",
+   "sha256": "fd5e9fc6e6aab0a4aee6e699f51497bbc9b62101f7f43aee924c473e38fd9442"
+  },
+  {
+   "file": "BPX_H.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/BPX_H.xpt",
+   "sha256": "b6641efc30ac9b9de328dfbf4110d0d120439aadca2c2bc89f2e77310d1a0c8e"
+  },
+  {
+   "file": "CBC_H.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/CBC_H.xpt",
+   "sha256": "08f6fca4aacebacafb2b311c2edfc6897ad92f2c8f8dab14e18bf41acdc4ddee"
+  },
+  {
+   "file": "COT_H.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/COT_H.xpt",
+   "sha256": "654c3f8c013b24a61a8cea3acabda84495c8ef3e3aa483016c2fd00f69005e8f"
+  },
+  {
+   "file": "DEMO_H.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/DEMO_H.xpt",
+   "sha256": "f8f0cbb3085a323d4cde22349b164878fea1e64dbc404e65b5815c7816b547d7"
+  },
+  {
+   "file": "GHB_H.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/GHB_H.xpt",
+   "sha256": "0695894ad55ac96f315a8415401977b0856c402d16762115b534bcd5dfeae89e"
+  },
+  {
+   "file": "GLU_H.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/GLU_H.xpt",
+   "sha256": "8aa3a41a8135eea6ad761bf7711ec18b29698d76aca3ae8fe487ef89ec9631da"
+  },
+  {
+   "file": "HDL_H.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/HDL_H.xpt",
+   "sha256": "d5aef1b9e9869d8124f7b2f81da38328827d06ea80d2f630f815a0ecd0c58a66"
+  },
+  {
+   "file": "INS_H.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/INS_H.xpt",
+   "sha256": "aa337fde2e12582ead0b171c49a88d6d30368357b496fa69dcdb3507cae29f4f"
+  },
+  {
+   "file": "PBCD_H.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/PBCD_H.xpt",
+   "sha256": "fd354c927ba6344256bdef540ce32821ed35a85f18a4014a94be337f148afd26"
+  },
+  {
+   "file": "PFAS_H.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/PFAS_H.xpt",
+   "sha256": "ab062b2ecf99989b1731cb63588d8305409c2e554a76de7e05946f4877091652"
+  },
+  {
+   "file": "TCHOL_H.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/TCHOL_H.xpt",
+   "sha256": "0867a9d340dc84eec8dc1f08672e7ffd0a364b57a92533973c460acb4f52d643"
+  },
+  {
+   "file": "UAS_H.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/UAS_H.xpt",
+   "sha256": "97384929d6b7a13dba831e98c9c7d97b44bea70bafe493886c75f73766aefe8d"
+  },
+  {
+   "file": "UIO_H.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/UIO_H.xpt",
+   "sha256": "c2c22e46f66410d4a83181c4d424a6e798125383bda524f4b13488c0c994f271"
+  },
+  {
+   "file": "UM_H.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/UM_H.xpt",
+   "sha256": "7c6be66dea703f9e0e1dc53be773b4dd81abc48529519e4fa765458c263db23c"
+  },
+  {
+   "file": "VID_H.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/VID_H.xpt",
+   "sha256": "1fd6e73b0b8b27098a652cb72bfc30d38d2cbd36daafeebee18a6cb68d0c1b01"
+  },
+  {
+   "file": "BIOPRO_I.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/BIOPRO_I.xpt",
+   "sha256": "1c6dd63f97db81f50891a0327c2b0f90d889c991518fea5ac2113cbf8e1a94ac"
+  },
+  {
+   "file": "BMX_I.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/BMX_I.xpt",
+   "sha256": "d31da84e14212b4e58e8340598a5b8e2144fac83333563e966eb1b332e4141d6"
+  },
+  {
+   "file": "BPX_I.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/BPX_I.xpt",
+   "sha256": "45d5c9fa101ccc6da82241bd45c99611595e699665eed2cfed232e9070b52cc1"
+  },
+  {
+   "file": "CBC_I.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/CBC_I.xpt",
+   "sha256": "d2605788819fb3507d1a002379d69eba1ed6d3edc2b5413a947f2c2481b21278"
+  },
+  {
+   "file": "COT_I.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/COT_I.xpt",
+   "sha256": "272e52c1f3e9ec23d515facce375a62719a6f17f5ce46122f9c54e39a582b665"
+  },
+  {
+   "file": "DEMO_I.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/DEMO_I.xpt",
+   "sha256": "c9297c6c37ae8f78f29be9568fa2a03cf3b112616a39afee04030fc775a66a0d"
+  },
+  {
+   "file": "FERTIN_I.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/FERTIN_I.xpt",
+   "sha256": "250da32041fbcb4b82bbab591c0a031672ca59e8cddb7ad3b4a558d2795c8ef7"
+  },
+  {
+   "file": "GHB_I.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/GHB_I.xpt",
+   "sha256": "e4bc626cd12f6057c7806aef4f85874c9bf1407a7480d6621a4af142260addd2"
+  },
+  {
+   "file": "GLU_I.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/GLU_I.xpt",
+   "sha256": "3a52f14346060819c79faa8d646c1dfc33d5a85c1df13d23e10aa4fff0d1bb87"
+  },
+  {
+   "file": "HDL_I.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/HDL_I.xpt",
+   "sha256": "c967ff1ba25e2f8c7611e078c68ede2e1287823c10f109e3a0b8590532e56747"
+  },
+  {
+   "file": "HSCRP_I.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/HSCRP_I.xpt",
+   "sha256": "fe171120e6aa16d1d6fe04232c0d7ba54b25f9b3855783d78516437f173aa396"
+  },
+  {
+   "file": "INS_I.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/INS_I.xpt",
+   "sha256": "36da977189fca1513e49e2d1db542e2e498e4757f7d1cc96f255431b1a78363f"
+  },
+  {
+   "file": "PBCD_I.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/PBCD_I.xpt",
+   "sha256": "7556d180dbe580ebf439b22201b02db408ee995640e29946e7e60f43f583aa9d"
+  },
+  {
+   "file": "PFAS_I.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/PFAS_I.xpt",
+   "sha256": "9300a168ed718bbcc3a002fc5a0d7ba0d141b3a134576f70d3fcd3ae9c6feb17"
+  },
+  {
+   "file": "TCHOL_I.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/TCHOL_I.xpt",
+   "sha256": "e7f51cf7c002db01d023278922d89d72318c679967e72ff259ba532b2d72e54d"
+  },
+  {
+   "file": "UAS_I.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/UAS_I.xpt",
+   "sha256": "b4bc6f88116f9928a9764c3baa1077e02e3661266ad18d67b875099c68ef5e29"
+  },
+  {
+   "file": "UIO_I.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/UIO_I.xpt",
+   "sha256": "23da4cfe1d343234f323ee4bc0f3e40684cd634f59b829b97ed254444495ba52"
+  },
+  {
+   "file": "UM_I.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/UM_I.xpt",
+   "sha256": "85d69ac5a06e239ae1d579fe8be62dd6d67e7ca8b19a3a7afa27b49423f1f90c"
+  },
+  {
+   "file": "VID_I.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/VID_I.xpt",
+   "sha256": "e1d0d9f22aed3e185efebf43a542e8b2a5d31d488fddbc676690c320a59ec5ab"
+  },
+  {
+   "file": "BIOPRO_J.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BIOPRO_J.xpt",
+   "sha256": "5bcd5722c1892883b96a9d7fed0befadabacae313f800fadc0133cd5dd00c4c6"
+  },
+  {
+   "file": "BMX_J.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BMX_J.xpt",
+   "sha256": "8d675e42d8826ac98714b2c3dd4c5138a5e353fb4424f7eff5e6db4a01ce838a"
+  },
+  {
+   "file": "BPX_J.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BPX_J.xpt",
+   "sha256": "f98f1d9a4c18173e715c749b4294f6f1525140d5ad5751316bb17cc038fb3423"
+  },
+  {
+   "file": "CBC_J.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/CBC_J.xpt",
+   "sha256": "00f964098dc91272e415344554cbf1b627ecaeb2eda201518527446a7d81e742"
+  },
+  {
+   "file": "COT_J.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/COT_J.xpt",
+   "sha256": "a36faa8b31578e4f4cc7f759cca3da64fb2934b65bdc0bb27ba61dbb951d991b"
+  },
+  {
+   "file": "DEMO_J.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DEMO_J.xpt",
+   "sha256": "c0b46e0345ea19404928656277c8b0d10b0cca348a9b2fe4fc3c67e8b7ee73ec"
+  },
+  {
+   "file": "FERTIN_J.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/FERTIN_J.xpt",
+   "sha256": "6bc5775797aafbd627316b6208418275fb8951cd571276e1a64436769afa16d5"
+  },
+  {
+   "file": "GHB_J.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/GHB_J.xpt",
+   "sha256": "35f07094573a0061a03ed609a5a363b34eb1b1c7065d1623b43d72e132a8a654"
+  },
+  {
+   "file": "GLU_J.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/GLU_J.xpt",
+   "sha256": "5b38897d0d7bfbc69dd9ca74ffdaf2f6a9bed5a91d4a7bf46e07f1332cc3379e"
+  },
+  {
+   "file": "HDL_J.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/HDL_J.xpt",
+   "sha256": "9f4eb41b89f0c9f3d6262f873e671eeb2f2eb40581a8426b2a3c8fd4fc19439e"
+  },
+  {
+   "file": "HSCRP_J.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/HSCRP_J.xpt",
+   "sha256": "19109fab0661ba23352bdf17dd9828bbd5dd8be34759888a2a64d9e33397bfe6"
+  },
+  {
+   "file": "INS_J.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/INS_J.xpt",
+   "sha256": "a5a65ba96778f9a1548818fd65418153395c00c7c3655702d46040ea59d7e97f"
+  },
+  {
+   "file": "PBCD_J.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/PBCD_J.xpt",
+   "sha256": "66859650ceda3969f2b20da86eaca22197cfc93544598bd7a738329515e8c895"
+  },
+  {
+   "file": "PFAS_J.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/PFAS_J.xpt",
+   "sha256": "bd2460dc1916fc80b41bef9ac7cdd367f04f25158ec1736706663886b3e4e6b3"
+  },
+  {
+   "file": "TCHOL_J.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/TCHOL_J.xpt",
+   "sha256": "0291a6a4f6d82dac8392c8c992b519946824dfeda01647935520cf506ed9f4ab"
+  },
+  {
+   "file": "UAS_J.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/UAS_J.xpt",
+   "sha256": "e283735485c709b14c31efe26a3b5d4dc5025bf07363a1d661b9be77d0a329f2"
+  },
+  {
+   "file": "UIO_J.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/UIO_J.xpt",
+   "sha256": "951d98a298df8c0ab315d292f664a73c55b34cbf7aa030bac19d145d269a0e3c"
+  },
+  {
+   "file": "UM_J.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/UM_J.xpt",
+   "sha256": "97f6164657e381a627619b7179d9424684cf8f8af8288636a7aab002187297c1"
+  },
+  {
+   "file": "VID_J.xpt",
+   "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/VID_J.xpt",
+   "sha256": "5a688e2107758b9344a222823fbdce4838928bbec70e1fd2f34e3ef5c45a95ac"
+  }
+ ],
+ "licence": "US-government public domain (NCHS); no registration; redistributable",
+ "csv_sha256": "ae58eb0c6a5aee3da16601955d20ae35e83a2d3708de370dde85400c0347c395"
+}

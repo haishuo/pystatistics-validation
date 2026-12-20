@@ -1,0 +1,40 @@
+{
+  "records": [
+    {
+      "backend": "mps",
+      "survey": "simw",
+      "p": 25,
+      "mode": "loop",
+      "objective_ms": 7144.43,
+      "gradient_ms": 19226.67,
+      "version": "3.5.1"
+    },
+    {
+      "backend": "mps",
+      "survey": "simw",
+      "p": 50,
+      "mode": "loop",
+      "objective_ms": 12586.23,
+      "gradient_ms": 32305.69,
+      "version": "3.5.1"
+    },
+    {
+      "backend": "mps",
+      "survey": "simg",
+      "p": 25,
+      "mode": "loop",
+      "objective_ms": 255.22,
+      "gradient_ms": 673.35,
+      "version": "3.5.1"
+    },
+    {
+      "backend": "mps",
+      "survey": "simg",
+      "p": 50,
+      "mode": "loop",
+      "objective_ms": 2955.52,
+      "gradient_ms": 7583.22,
+      "version": "3.5.1"
+    }
+  ]
+}

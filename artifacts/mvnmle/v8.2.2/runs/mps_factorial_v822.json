@@ -1,0 +1,244 @@
+{
+  "records": [
+    {
+      "backend": "mps",
+      "survey": "simw",
+      "p": 25,
+      "trace": "solve",
+      "grad": "autodiff",
+      "objective_ms": 1347.05,
+      "gradient_ms": 3940.9,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "mps",
+      "survey": "simw",
+      "p": 25,
+      "trace": "solve",
+      "grad": "analytic",
+      "objective_ms": 1347.05,
+      "gradient_ms": 709.87,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "mps",
+      "survey": "simw",
+      "p": 25,
+      "trace": "blocked",
+      "grad": "autodiff",
+      "objective_ms": 35.35,
+      "gradient_ms": 1296.38,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "mps",
+      "survey": "simw",
+      "p": 25,
+      "trace": "blocked",
+      "grad": "analytic",
+      "objective_ms": 35.35,
+      "gradient_ms": 41.56,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "mps",
+      "survey": "simw",
+      "p": 50,
+      "trace": "solve",
+      "grad": "autodiff",
+      "objective_ms": 4206.07,
+      "gradient_ms": 11713.78,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "mps",
+      "survey": "simw",
+      "p": 50,
+      "trace": "solve",
+      "grad": "analytic",
+      "objective_ms": 4206.07,
+      "gradient_ms": 2294.22,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "mps",
+      "survey": "simw",
+      "p": 50,
+      "trace": "blocked",
+      "grad": "autodiff",
+      "objective_ms": 177.74,
+      "gradient_ms": 3961.31,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "mps",
+      "survey": "simw",
+      "p": 50,
+      "trace": "blocked",
+      "grad": "analytic",
+      "objective_ms": 177.74,
+      "gradient_ms": 211.57,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "mps",
+      "survey": "simw",
+      "p": 100,
+      "trace": "solve",
+      "grad": "autodiff",
+      "objective_ms": 9839.18,
+      "gradient_ms": 25916.2,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "mps",
+      "survey": "simw",
+      "p": 100,
+      "trace": "solve",
+      "grad": "analytic",
+      "objective_ms": 9839.18,
+      "gradient_ms": 5536.6,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "mps",
+      "survey": "simw",
+      "p": 100,
+      "trace": "blocked",
+      "grad": "autodiff",
+      "objective_ms": 691.36,
+      "gradient_ms": 8320.41,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "mps",
+      "survey": "simw",
+      "p": 100,
+      "trace": "blocked",
+      "grad": "analytic",
+      "objective_ms": 691.36,
+      "gradient_ms": 814.12,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "mps",
+      "survey": "simg",
+      "p": 25,
+      "trace": "solve",
+      "grad": "autodiff",
+      "objective_ms": 43.64,
+      "gradient_ms": 126.87,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "mps",
+      "survey": "simg",
+      "p": 25,
+      "trace": "solve",
+      "grad": "analytic",
+      "objective_ms": 43.64,
+      "gradient_ms": 22.15,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "mps",
+      "survey": "simg",
+      "p": 25,
+      "trace": "blocked",
+      "grad": "autodiff",
+      "objective_ms": 1.5,
+      "gradient_ms": 42.06,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "mps",
+      "survey": "simg",
+      "p": 25,
+      "trace": "blocked",
+      "grad": "analytic",
+      "objective_ms": 1.5,
+      "gradient_ms": 1.57,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "mps",
+      "survey": "simg",
+      "p": 50,
+      "trace": "solve",
+      "grad": "autodiff",
+      "objective_ms": 762.37,
+      "gradient_ms": 1940.25,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "mps",
+      "survey": "simg",
+      "p": 50,
+      "trace": "solve",
+      "grad": "analytic",
+      "objective_ms": 762.37,
+      "gradient_ms": 353.07,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "mps",
+      "survey": "simg",
+      "p": 50,
+      "trace": "blocked",
+      "grad": "autodiff",
+      "objective_ms": 35.86,
+      "gradient_ms": 635.38,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "mps",
+      "survey": "simg",
+      "p": 50,
+      "trace": "blocked",
+      "grad": "analytic",
+      "objective_ms": 35.86,
+      "gradient_ms": 44.23,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "mps",
+      "survey": "simg",
+      "p": 100,
+      "trace": "solve",
+      "grad": "autodiff",
+      "objective_ms": 2512.53,
+      "gradient_ms": 7368.85,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "mps",
+      "survey": "simg",
+      "p": 100,
+      "trace": "solve",
+      "grad": "analytic",
+      "objective_ms": 2512.53,
+      "gradient_ms": 1530.82,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "mps",
+      "survey": "simg",
+      "p": 100,
+      "trace": "blocked",
+      "grad": "autodiff",
+      "objective_ms": 392.55,
+      "gradient_ms": 2963.71,
+      "version": "8.2.2"
+    },
+    {
+      "backend": "mps",
+      "survey": "simg",
+      "p": 100,
+      "trace": "blocked",
+      "grad": "analytic",
+      "objective_ms": 392.55,
+      "gradient_ms": 474.26,
+      "version": "8.2.2"
+    }
+  ]
+}

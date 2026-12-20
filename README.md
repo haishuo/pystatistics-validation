@@ -48,7 +48,7 @@ release it names:
 
 | Subsystem | Latest report |
 |---|---|
-| `mvnmle` | [v8.0.0](reports/mvnmle-v8.0.0.md) |
+| `mvnmle` | [v8.2.2](reports/mvnmle-v8.2.2.md) |
 | `mice` | [v8.2.2](reports/mice-v8.2.2.md) |
 | `regression` | [v5.0.0](reports/regression-v5.0.0.md) |
 | `anova`, `descriptive`, `hypothesis` | [v5.0.0](reports/anova-descriptive-hypothesis-v5.0.0.md) |
